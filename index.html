@@ -1793,6 +1793,154 @@ var KitWilayah = (function () {
     pasangAlias: pasangAlias, daftarDesa: daftarDesa };
 })();
 
+/* === kit:denda === */
+/**
+ * kit/denda.js — LENSA Suite (30 Nov 2026): rumus denda keterlambatan iuran BERSAMA (LENSA PK, Monitor SPPG, SIGAP Jakon)
+ * dan simulasi cicilan tunggakan (LENSA 2.18). ES5, jalan di Apps Script dan browser.
+ *
+ * Aturan (keputusan Hafidz 30 Nov 2026):
+ *  - Iuran bulan M jatuh tempo tanggal 15 bulan M+1. Mulai tanggal 16 bulan M+1, bulan M kena denda 2% dan setiap bulan
+ *    sebelumnya naik satu pengali. Denda per bulan = iuran × 2% × min(umur, 12).
+ *  - umur = bulan hitung − M − 1, ditambah 1 bila tanggal hitung > 15 (tanggal 15 masih tanpa denda baru).
+ *    Contoh dihitung 20 Nov: Okt umur 1 (2%), Sep umur 2 (4%), Nov (bulan berjalan) umur 0.
+ *    Dihitung 10 Nov: Okt umur 0, Sep umur 1, Nov umur −1 (sama dengan rumus lama).
+ *  - Hanya badan usaha; pemberi kerja non-badan usaha (skala MI / non-ASN) tanpa denda — diputuskan pemanggil (dendaOn).
+ * Indeks bulan = tahun × 12 + (bulan − 1), sama dengan LENSA, Monitor, dan KitJakon.
+ *
+ * Cicilan (keputusan 30 Nov 2026): dibayar per bulan iuran utuh, bulan tertua dulu; iuran bulan berjalan ikut sehingga
+ * cicilan terakhir = lunas s.d. bulan berjalan; denda tiap bulan dihitung per tanggal bayar cicilannya; IBR mengurangi
+ * cicilan pertama; denda periode lalu masuk cicilan pertama. Paling lambat dibayar tanggal 15 tiap bulan
+ * (cicilan pertama "bulan ini" setelah tanggal 15 = s.d. akhir bulan ini, karena dendanya tidak berubah sampai akhir bulan).
+ */
+var KitDenda = (function () {
+  'use strict';
+  var JATUH_TEMPO = 15, PERSEN = 0.02, MAKS = 12, MAKS_CICILAN = 12;
+  var BLN3 = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+  function bulat2(n) { return Math.round((+n || 0) * 100) / 100; }
+  function dua(n) { return ('0' + n).slice(-2); }
+  /** 'yyyy-mm' / 'yyyy-mm-dd' → indeks bulan; selain itu null. */
+  function idx(s) { var m = String(s || '').match(/^(\d{4})-(\d{2})/); return m ? (+m[1]) * 12 + (+m[2] - 1) : null; }
+  function hariDari(s) { var m = String(s || '').match(/^\d{4}-\d{2}-(\d{2})/); return m ? +m[1] : 0; }
+  function blth(i) { return Math.floor(i / 12) + '-' + dua(i % 12 + 1); }
+  function akhirBulan(i) { var y = Math.floor(i / 12), m = i % 12; return new Date(y, m + 1, 0).getDate(); }
+  function tgl(i, d) { return blth(i) + '-' + dua(d); }
+
+  /** Umur keterlambatan iuran bulan M bila dihitung/dibayar pada bulan M0 tanggal hari. */
+  function umurIdx(M, M0, hari) { return M0 - M - 1 + ((+hari || 0) > JATUH_TEMPO ? 1 : 0); }
+  /** Umur dari tanggal hitung 'yyyy-mm-dd'. */
+  function umur(M, tanggal) { return umurIdx(M, idx(tanggal), hariDari(tanggal)); }
+  function pengali(u) { return Math.min(Math.max(+u || 0, 0), MAKS); }
+  function denda(iuran, u) { return bulat2(bulat2(iuran) * pengali(u) * PERSEN); }
+  /** Tanggal terakhir rincian yang dihitung pada `tanggal` masih berlaku: tgl 1–15 → tgl 15; tgl 16 dst → akhir bulan. */
+  function berlakuSampai(tanggal) {
+    var i = idx(tanggal), d = hariDari(tanggal);
+    if (i === null) return '';
+    return tgl(i, d > JATUH_TEMPO ? akhirBulan(i) : JATUH_TEMPO);
+  }
+
+  /* ---------------- cicilan ---------------- */
+  /** Tanggal bayar paling lambat cicilan ke-k (0 = pertama). mulai: 'ini' | 'depan'. */
+  function batasCicilan(hariIni, mulai, k) {
+    var M0 = idx(hariIni), d = hariDari(hariIni);
+    if (mulai === 'depan') return tgl(M0 + 1 + k, JATUH_TEMPO);
+    if (k === 0) return d > JATUH_TEMPO ? tgl(M0, akhirBulan(M0)) : tgl(M0, JATUH_TEMPO);
+    return tgl(M0 + k, JATUH_TEMPO);
+  }
+  function biayaBulan(M, batas, iuran, dendaOn) {
+    var u = umur(M, batas), dn = dendaOn ? denda(iuran, u) : 0;
+    return { idx: M, periode: dua(M % 12 + 1) + '-' + Math.floor(M / 12), umur: u, iuran: bulat2(iuran), denda: dn, jumlah: bulat2(iuran + dn) };
+  }
+  function labelBulan(bs) {
+    if (!bs.length) return '';
+    var a = bs[0].idx, b = bs[bs.length - 1].idx, t = function (i) { return BLN3[i % 12] + ' ' + Math.floor(i / 12); };
+    if (a === b) return t(a);
+    if (Math.floor(a / 12) === Math.floor(b / 12)) return BLN3[a % 12] + '–' + t(b);
+    return t(a) + ' – ' + t(b);
+  }
+  /**
+   * Simulasi cicilan. o = {
+   *   hariIni: 'yyyy-mm-dd', mulaiIdx: indeks bulan iuran tertua yang belum dibayar, iuran: iuran per bulan,
+   *   dendaOn, dendaLalu, ibr, cara: 'kali' | 'nominal', kali: 2–12, nominal: Rp per cicilan, mulai: 'ini' | 'depan' }
+   * Hasil { ok, galat?, jadwal: [{ ke, batas, bulan: [...], label, iuran, denda, dendaLalu, ibr, jumlah }], total: {...},
+   *   dendaLunas (denda bila dilunasi hari ini, bulan s.d. bulan ini), tambahDenda, lunasSd ('yyyy-mm') }.
+   */
+  function cicilan(o) {
+    o = o || {};
+    var hi = String(o.hariIni || ''), M0 = idx(hi), F = +o.mulaiIdx, iur = bulat2(o.iuran), dOn = o.dendaOn !== false;
+    var dl = Math.max(0, bulat2(o.dendaLalu)), ibr = Math.max(0, bulat2(o.ibr)), mulai = o.mulai === 'depan' ? 'depan' : 'ini';
+    if (M0 === null || !isFinite(F)) return { ok: false, galat: 'Data bulan tunggakan tidak lengkap.' };
+    if (!(iur > 0)) return { ok: false, galat: 'Iuran terakhir belum ada, cicilan belum bisa dihitung.' };
+    if (F > M0) return { ok: false, galat: 'Tidak ada tunggakan iuran.' };
+    // denda bila dilunasi hari ini (pembanding)
+    var dendaLunas = 0;
+    for (var M = F; M <= M0; M++) dendaLunas += dOn ? denda(iur, umur(M, hi)) : 0;
+    dendaLunas = bulat2(dendaLunas);
+
+    var jadwal = [], galat = '';
+    function susun(perCicilan) { // perCicilan(k, batas, sisaBulan[]) → banyak bulan dibayar
+      var J = [], sisa = [], next = F, sisaIbr = ibr;
+      for (var k = 0; k < MAKS_CICILAN; k++) {
+        var batas = batasCicilan(hi, mulai, k), Mt = idx(batas);
+        while (next <= Mt) sisa.push(next++); // bulan iuran yang sudah wajib s.d. bulan cicilan (bulan berjalan ikut)
+        var calon = sisa.map(function (m) { return biayaBulan(m, batas, iur, dOn); });
+        var n = perCicilan(k, batas, calon, J);
+        if (n === null) return null;
+        var bs = calon.slice(0, n);
+        sisa = sisa.slice(n);
+        var c = { ke: k + 1, batas: batas, bulan: bs, label: labelBulan(bs), iuran: 0, denda: 0, dendaLalu: k === 0 ? dl : 0, ibr: 0, jumlah: 0 };
+        bs.forEach(function (b) { c.iuran += b.iuran; c.denda += b.denda; });
+        c.iuran = bulat2(c.iuran); c.denda = bulat2(c.denda);
+        var kotor = bulat2(c.iuran + c.denda + c.dendaLalu);
+        c.ibr = bulat2(Math.min(sisaIbr, kotor)); sisaIbr = bulat2(sisaIbr - c.ibr);
+        c.jumlah = bulat2(kotor - c.ibr);
+        J.push(c);
+        if (!sisa.length) return J;
+      }
+      return J.concat([{ belumLunas: true }]);
+    }
+    if (o.cara === 'nominal') {
+      var nom = bulat2(o.nominal);
+      if (!(nom > 0)) return { ok: false, galat: 'Isi nominal yang sanggup dibayar per bulan.' };
+      jadwal = susun(function (k, batas, calon, J) {
+        var tambahan = k === 0 ? dl : 0, s = 0, n = 0;
+        var kurangIbr = k === 0 ? ibr : 0;
+        while (n < calon.length && bulat2(s + calon[n].jumlah + tambahan - kurangIbr) <= nom + 0.004) { s = bulat2(s + calon[n].jumlah); n++; }
+        if (n === 0) { galat = 'Nominal Rp ' + rupiah(nom) + ' belum cukup untuk satu bulan iuran' + (tambahan ? ' + denda periode lalu' : '') + ' (Rp ' + rupiah(bulat2(calon[0].jumlah + tambahan - kurangIbr)) + ').'; return null; }
+        return n;
+      });
+      if (!jadwal) return { ok: false, galat: galat };
+      if (jadwal.length && jadwal[jadwal.length - 1].belumLunas) {
+        var c12 = cicilan({ hariIni: hi, mulaiIdx: F, iuran: iur, dendaOn: dOn, dendaLalu: dl, ibr: ibr, cara: 'kali', kali: MAKS_CICILAN, mulai: mulai }), minimal = 0;
+        if (c12.ok) c12.jadwal.forEach(function (c) { if (c.jumlah > minimal) minimal = c.jumlah; });
+        return { ok: false, minimal: minimal, galat: 'Dengan Rp ' + rupiah(nom) + ' per bulan, tunggakan belum lunas dalam ' + MAKS_CICILAN + ' kali cicilan (setiap bulan ada iuran baru).' +
+          (minimal ? ' Paling sedikit ± Rp ' + rupiah(minimal) + ' per bulan (' + MAKS_CICILAN + ' kali), atau pilih "Berapa kali".' : ' Naikkan nominalnya atau pilih "Berapa kali".') };
+      }
+    } else {
+      var kali = Math.max(2, Math.min(MAKS_CICILAN, Math.floor(+o.kali || 2)));
+      var Mak = idx(batasCicilan(hi, mulai, kali - 1)), total = Mak - F + 1;
+      if (total < kali) kali = Math.max(1, total);
+      var dasar = Math.floor(total / kali), lebih = total % kali; // sisa bulan dibagi ke cicilan awal (bulan tertua → denda lebih kecil)
+      jadwal = susun(function (k, batas, calon) { return Math.min(calon.length, dasar + (k < lebih ? 1 : 0)); });
+      if (!jadwal || (jadwal.length && jadwal[jadwal.length - 1].belumLunas)) return { ok: false, galat: 'Cicilan belum bisa disusun.' };
+    }
+    var t = { iuran: 0, denda: 0, dendaLalu: dl, ibr: 0, jumlah: 0, bulan: 0 };
+    jadwal.forEach(function (c) { t.iuran += c.iuran; t.denda += c.denda; t.ibr += c.ibr; t.jumlah += c.jumlah; t.bulan += c.bulan.length; });
+    Object.keys(t).forEach(function (k) { t[k] = bulat2(t[k]); });
+    var akhir = jadwal[jadwal.length - 1].bulan, lunasSd = akhir.length ? blth(akhir[akhir.length - 1].idx) : '';
+    return { ok: true, jadwal: jadwal, total: t, dendaLunas: dendaLunas, tambahDenda: bulat2(Math.max(0, t.denda - dendaLunas)), lunasSd: lunasSd,
+      cara: o.cara === 'nominal' ? 'nominal' : 'kali', mulai: mulai, dendaOn: dOn, iuranBulan: iur };
+  }
+  function rupiah(n) {
+    var s = bulat2(n).toFixed(2).split('.');
+    return s[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + s[1];
+  }
+
+  return { VERSI: '1.0', JATUH_TEMPO: JATUH_TEMPO, PERSEN: PERSEN, MAKS: MAKS, MAKS_CICILAN: MAKS_CICILAN,
+    idx: idx, blth: blth, umur: umur, umurIdx: umurIdx, pengali: pengali, denda: denda, berlakuSampai: berlakuSampai,
+    batasCicilan: batasCicilan, cicilan: cicilan, labelBulan: labelBulan };
+})();
+
 /* === kit:jakon === */
 /* =====================================================================
  *  KitJakon — rumus bersama jasa konstruksi (LENSA Suite Tahap 7, 24 Nov 2026). ES5.
@@ -1804,7 +1952,7 @@ var KitWilayah = (function () {
  *   - statusIuran: proyek tahun lalu ber-iuran Rp 0 = "Lunas tahun sebelumnya" (Hafidz 24 Nov: semua sudah lunas & berkuitansi,
  *     laporan proyek aktif hanya memuat iuran tahun berjalan); proyek tahun berjalan Rp 0 = perlu cek.
  *   - tunggakan: iuran tertunggak + denda per bulan (24 Nov, permintaan Hafidz) — rumus sama dengan rincian tagihan LENSA PK:
- *     denda 2% × umur keterlambatan (maks. 12 bulan) dari iuran terakhir; bulan lalu umur 0 (belum berdenda);
+ *     denda 2% × umur keterlambatan (maks. 12 bulan) dari iuran terakhir; bulan lalu berdenda mulai tgl 16 (kit/denda.js);
  *     total tagihan = iuran + denda + denda periode lalu − IBR (sisa iuran belum rinci), sama dengan LENSA (hp/app.html rincian).
  *  Butuh KitWilayah (kit/wilayah-pamekasan.js) untuk lokasi & kabupaten.
  * ===================================================================== */
@@ -1905,22 +2053,24 @@ var KitJakon = (function () {
   function bulat2(n) { return Math.round((+n || 0) * 100) / 100; }
   /**
    * Perkiraan tunggakan iuran CV (penerima upah) dari bulan tunggakan (koef ITW/ITB − 1) dan iuran terakhir.
-   * Rincian = bulan data − n … bulan data (bulan berjalan ikut ditagih, sama dengan LENSA); umur = bulan data − bulan − 1
-   * (bulan lalu 0, bulan berjalan −1: belum berdenda). n = 0 → tanpa baris (status lunas/tertib).
+   * Rincian = bulan data − n … bulan data (bulan berjalan ikut ditagih, sama dengan LENSA); umur = bulan data − bulan − 1,
+   * + 1 bila opsi.tanggal (tanggal hitung) > tgl 15 (KitDenda, 30 Nov 2026: bulan lalu berdenda mulai tgl 16). n = 0 → tanpa baris.
    * Denda per bulan = iuran × 2% × min(umur, 12). Paling banyak 59 bulan (sama dengan jendela 60 bulan LENSA).
    * bulanData = 'yyyy-mm' (bulan data KC diterapkan) untuk label periode.
-   * opsi = { ibr, dendaLalu, dendaLaluKet }: IBR (ITW/ITB "Kecukupan IBR nilai") mengurangi tagihan; denda periode lalu menambah.
+   * opsi = { ibr, dendaLalu, dendaLaluKet, tanggal }: IBR (ITW/ITB "Kecukupan IBR nilai") mengurangi tagihan; denda periode lalu menambah.
    * Hasil { bulan, iuran, rows, totalIuran, totalDenda, total (iuran + denda), dendaLalu, dendaLaluKet, ibr, totalTagihan, lebih }.
    */
   function tunggakan(bulan, iuranTerakhir, bulanData, opsi) {
     opsi = opsi || {};
     var n = Math.max(0, Math.min(59, Math.floor(+bulan || 0))), iur = bulat2(iuranTerakhir), rows = [], ti = 0, td = 0;
     var m = String(bulanData || '').match(/^(\d{4})-(\d{2})/), M0 = m ? (+m[1]) * 12 + (+m[2] - 1) : null;
-    // sama dengan rincian LENSA: dari bulan setelah posting terakhir s.d. bulan berjalan (bulan data); umur = bulan data − bulan − 1,
-    // bulan lalu (umur 0) dan bulan berjalan (umur −1) belum berdenda. Bulan berjalan hanya ditambahkan bila ada tunggakan
-    // (bulan tunggakan 0 bisa berarti sudah lunas s.d. bulan ini).
+    // sama dengan rincian LENSA: dari bulan setelah posting terakhir s.d. bulan berjalan (bulan data). Bulan berjalan hanya
+    // ditambahkan bila ada tunggakan (bulan tunggakan 0 bisa berarti sudah lunas s.d. bulan ini).
+    // 30 Nov 2026: umur & denda dari kit/denda.js (jatuh tempo tgl 15) — opsi.tanggal = tanggal hitung 'yyyy-mm-dd' (tgl > 15 → +1)
+    var KD = typeof KitDenda !== 'undefined' ? KitDenda : (typeof require === 'function' ? require('./denda.js') : null);
+    var hariT = /^\d{4}-\d{2}-\d{2}/.test(String(opsi.tanggal || '')) ? +String(opsi.tanggal).slice(8, 10) : 0;
     for (var k = n; k >= (n ? 0 : 1); k--) {
-      var umur = k - 1, den = bulat2(iur * Math.min(Math.max(umur, 0), 12) * 0.02), M = M0 === null ? null : M0 - k;
+      var umur = KD.umurIdx(-k, 0, hariT), den = KD.denda(iur, umur), M = M0 === null ? null : M0 - k;
       rows.push({ periode: M === null ? '' : Math.floor(M / 12) + '-' + ('0' + (M % 12 + 1)).slice(-2), umur: umur, iuran: iur, denda: den, jumlah: bulat2(iur + den), berjalan: k === 0 });
       ti += iur; td += den;
     }
@@ -1966,7 +2116,7 @@ var KitPeta = {
  *  Yang disimpan: sambungan perangkat (alamat, idp, token), data awal terakhir (NIK sudah disamarkan server),
  *  galat yang belum terkirim. NIK utuh dan foto KTP TIDAK PERNAH disimpan di perangkat.
  * ---------------------------------------------------------------------- */
-var VERSI_APP = '2.4.4'; // 2.4.4: Ringkasan bermenu samping, kontak banyak CV ringkas + rincian, heat maps bercahaya · 2.4.3: tabel per halaman (10/25/50/100), kolom lebih lebar & rapi · 2.4.2: penonaktifan umum — petunjuk NPP, alamat wajib, petunjuk nama pimpinan, jarak tombol · 2.4.1: galat "Script error." tanpa rincian (dari luar aplikasi) tidak dicatat; waktu galat memakai jam setempat · 2.4.0: tampilan umum #penonaktifan (tanpa kode akses), penonaktifan disederhanakan, rekonsiliasi paket SIRUP ⇄ Proyek Jakon · 2.3.5: rincian tagihan CV s.d. bulan berjalan (sama dengan LENSA) · 2.3.4: kolom Gudang laporan Proyek Jakon — Menunggu (diambil LENSA ±1 jam) / Tersimpan G… · 2.3.3: istilah Peta → Maps, Peta panas → Heat maps · 2.3.2: denda periode lalu + sisa IBR → total tagihan CV · 2.3.1: total tunggakan (iuran + denda) di CV/PT · 2.3.0 (Tahap 7): Proyek Jakon Aktif + peta panas · 2.2.0 (LENSA Suite 5D): menu nyala/mati per peran dari Pusat Kendali LENSA
+var VERSI_APP = '2.4.5'; // 2.4.5 (30 Nov 2026): tunggakan CV memakai rumus denda bersama kit/denda.js (bulan lalu berdenda mulai tgl 16) + masa berlaku di WA rincian · 2.4.4: Ringkasan bermenu samping, kontak banyak CV ringkas + rincian, heat maps bercahaya · 2.4.3: tabel per halaman (10/25/50/100), kolom lebih lebar & rapi · 2.4.2: penonaktifan umum — petunjuk NPP, alamat wajib, petunjuk nama pimpinan, jarak tombol · 2.4.1: galat "Script error." tanpa rincian (dari luar aplikasi) tidak dicatat; waktu galat memakai jam setempat · 2.4.0: tampilan umum #penonaktifan (tanpa kode akses), penonaktifan disederhanakan, rekonsiliasi paket SIRUP ⇄ Proyek Jakon · 2.3.5: rincian tagihan CV s.d. bulan berjalan (sama dengan LENSA) · 2.3.4: kolom Gudang laporan Proyek Jakon — Menunggu (diambil LENSA ±1 jam) / Tersimpan G… · 2.3.3: istilah Peta → Maps, Peta panas → Heat maps · 2.3.2: denda periode lalu + sisa IBR → total tagihan CV · 2.3.1: total tunggakan (iuran + denda) di CV/PT · 2.3.0 (Tahap 7): Proyek Jakon Aktif + peta panas · 2.2.0 (LENSA Suite 5D): menu nyala/mati per peran dari Pusat Kendali LENSA
 var NAMA_DB = 'sigap_jakon', KUNCI_DB = 'state';
 var HARI_KUNCI = 7; // seperti aplikasi LENSA Suite lain: 7 hari tidak tersambung → data tersimpan tidak ditampilkan
 
@@ -3853,12 +4003,13 @@ function dendaLaluCv(c) {
   return { nilai: Math.max(0, Number(c.DendaLalu) || 0), ket: String(c.DendaLaluKet || ''), sumber: 'LENSA' };
 }
 function tunggakanCv(c) {
-  var kunci = [c.BulanTunggak, c.IuranTerakhir, c.NominalTunggak, c.Diperbarui, c.IBR, c.DendaLalu, c.DendaLaluKet, c.DendaLaluManual, c.DendaLaluManualKet].join('|');
+  var hi = today(), kunci = [c.BulanTunggak, c.IuranTerakhir, c.NominalTunggak, c.Diperbarui, c.IBR, c.DendaLalu, c.DendaLaluKet, c.DendaLaluManual, c.DendaLaluManualKet, hi].join('|');
   // bulan data: saat data KC diterapkan (Hub menggeser koef ke bulan kirim); tanpa tanggal → bulan ini
   if (c._tgKunci !== kunci) {
-    var dl = dendaLaluCv(c);
-    c._tg = KitJakon.tunggakan(Number(c.BulanTunggak) || 0, iuranTerakhirCv(c), /^\d{4}-\d{2}/.test(String(c.Diperbarui || '')) ? String(c.Diperbarui).slice(0, 7) : today().slice(0, 7),
-      { ibr: Number(c.IBR) || 0, dendaLalu: dl.nilai, dendaLaluKet: dl.ket });
+    var dl = dendaLaluCv(c), bd = /^\d{4}-\d{2}/.test(String(c.Diperbarui || '')) ? String(c.Diperbarui).slice(0, 7) : hi.slice(0, 7);
+    // 2.4.5 (30 Nov, kit/denda.js): denda bulan lalu mulai tgl 16 — tanggal hitung = hari ini; data bulan lalu dihitung per akhir bulan datanya
+    c._tg = KitJakon.tunggakan(Number(c.BulanTunggak) || 0, iuranTerakhirCv(c), bd,
+      { ibr: Number(c.IBR) || 0, dendaLalu: dl.nilai, dendaLaluKet: dl.ket, tanggal: bd === hi.slice(0, 7) ? hi : bd + '-28' });
     c._tg.sumberDendaLalu = dl.nilai ? dl.sumber : '';
     c._tgKunci = kunci;
   }
@@ -3873,11 +4024,12 @@ function kartuTotalTunggakan(rows, urut) {
     '<div><div class="l">Denda (perkiraan + periode lalu)</div><div class="n">' + rp(td + tl) + '</div>' + (tl ? '<div class="muted">termasuk denda periode lalu ' + rp(tl) + '</div>' : '') + '</div>' +
     '<div><div class="l">Dikurangi sisa IBR</div><div class="n">' + (tb ? '− ' + rp(tb) : '-') + '</div></div>' +
     '<div><div class="l">Total tagihan</div><div class="n merah">' + rp(tt) + '</div></div></div>' +
-    '<div class="baris" style="margin-top:8px"><span class="muted" style="flex:1">Iuran = (bulan tunggakan + bulan berjalan) × iuran terakhir (data KC), sama dengan rincian LENSA. Denda 2% × umur keterlambatan per bulan, maks. 12 bulan; bulan lalu & bulan berjalan belum berdenda. Ditambah denda periode lalu, dikurangi sisa iuran belum rinci (IBR) dari ITW/ITB — rumus sama dengan rincian LENSA PK.</span>' +
+    '<div class="baris" style="margin-top:8px"><span class="muted" style="flex:1">Iuran = (bulan tunggakan + bulan berjalan) × iuran terakhir (data KC), sama dengan rincian LENSA. Denda 2% × umur keterlambatan per bulan, maks. 12 bulan; iuran bulan lalu jatuh tempo tgl 15, berdenda mulai tgl 16. Ditambah denda periode lalu, dikurangi sisa iuran belum rinci (IBR) dari ITW/ITB — rumus sama dengan rincian LENSA PK.</span>' +
     '<label class="muted">Urutkan <select id="cvUrut" style="width:auto"><option value="paket"' + (urut !== 'tunggakan' ? ' selected' : '') + '>Paket terbanyak</option><option value="tunggakan"' + (urut === 'tunggakan' ? ' selected' : '') + '>Total tagihan terbesar</option></select></label></div></div>';
 }
 function kodeIuranCv(c) { return /^\d{8}$/.test(String(c.NPP || '')) ? '4' + c.NPP + '000' : ''; }
 function blnTeks(p) { var m = String(p || '').match(/^(\d{4})-(\d{2})/); return m ? m[2] + '-' + m[1] : p; }
+function tglIndoCv(s) { var m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? (+m[3]) + ' ' + ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'][+m[2] - 1] + ' ' + m[1] : s; }
 function labelDendaLaluCv(t) { return 'Denda periode lalu' + (t.dendaLaluKet ? ' (' + t.dendaLaluKet + ')' : ''); }
 function teksRincianCv(c, t) {
   var L = ['Halo, kami dari BPJS Ketenagakerjaan KC Pamekasan 👋', '', '📌 *' + c.Nama + '*', 'NPP: ' + (c.NPP || '-')];
@@ -3887,7 +4039,8 @@ function teksRincianCv(c, t) {
   if (t.ibr) L.push('Sisa iuran belum rinci (IBR): − ' + rp(t.ibr));
   L.push('💰 *Total tagihan: ' + rp(t.totalTagihan) + '*' + (t.lebih ? ' (saldo IBR lebih ' + rp(t.lebih) + ')' : ''));
   if (kodeIuranCv(c)) L.push('🔑 Kode iuran: *' + kodeIuranCv(c) + '*');
-  L.push(''); L.push('ℹ️ Perkiraan dari iuran bulan terakhir. Bila perusahaan sedang tidak ada proyek, kepesertaan bisa diajukan penonaktifan agar tagihan tidak terus berjalan. Kami siap membantu 🙏');
+  var sd = KitDenda.berlakuSampai(today());
+  L.push(''); L.push('ℹ️ Perkiraan dari iuran bulan terakhir' + (sd ? '; berlaku untuk pembayaran s.d. ' + tglIndoCv(sd) : '') + '. Bila perusahaan sedang tidak ada proyek, kepesertaan bisa diajukan penonaktifan agar tagihan tidak terus berjalan. Kami siap membantu 🙏');
   return L.join('\n');
 }
 function angkaTg(n) { n = Number(n); return isNaN(n) || !n ? '-' : n.toLocaleString('id-ID', { maximumFractionDigits: 0 }); }
@@ -3904,7 +4057,7 @@ function blokRincianTunggakan(c) {
     (t.dendaLalu ? '<tr><td colspan="4">' + esc(labelDendaLaluCv(t)) + ' <span class="muted">· ' + (t.sumberDendaLalu === 'SIGAP' ? 'isian SIGAP' : 'dari LENSA') + '</span></td><td class="num">' + angkaTg(t.dendaLalu) + '</td></tr>' : '') +
     (t.ibr ? '<tr><td colspan="4">Sisa iuran belum rinci (IBR) <span class="muted">· ITW/ITB</span></td><td class="num">− ' + angkaTg(t.ibr) + '</td></tr>' : '') +
     '<tr><th colspan="4">Total tagihan' + (t.lebih ? ' <span class="muted">(saldo IBR lebih ' + rp(t.lebih) + ')</span>' : '') + '</th><th class="num">' + angkaTg(t.totalTagihan) + '</th></tr></tbody></table></div>' +
-    '<p class="muted">Angka dalam rupiah. ' + (t.rows.length ? 'Iuran terakhir ' + rp(t.iuran) + ' (data KC), dihitung s.d. bulan berjalan. Denda 2% × umur keterlambatan, maks. 12 bulan; bulan lalu & bulan berjalan belum berdenda. ' : '') + 'Perkiraan — angka resmi tetap dari sistem.</p>' +
+    '<p class="muted">Angka dalam rupiah. ' + (t.rows.length ? 'Iuran terakhir ' + rp(t.iuran) + ' (data KC), dihitung s.d. bulan berjalan. Denda 2% × umur keterlambatan, maks. 12 bulan; iuran bulan lalu jatuh tempo tgl 15, berdenda mulai tgl 16. ' : '') + 'Perkiraan — angka resmi tetap dari sistem.</p>' +
     (hp ? '<a class="btn wa kecil" target="_blank" href="' + esc(waLink(hp, teksRincianCv(c, t))) + '">WA rincian tagihan</a>' : '') + '</details>';
 }
 /** Isian denda periode lalu di detail CV: kosong = ikut LENSA; 0 = tidak ada. */
