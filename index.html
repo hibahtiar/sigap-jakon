@@ -206,6 +206,58 @@ tbody tr:last-child td{border-bottom:0}
 .chip-baris{display:inline-flex;gap:4px;flex-wrap:wrap}
 .ringkas-cv{display:inline-block;max-width:420px}
 @media(max-width:900px){.ring-tata{grid-template-columns:1fr;gap:12px}.ring-samping{position:static;flex-direction:row;overflow-x:auto;padding:4px;scrollbar-width:none}.ring-samping::-webkit-scrollbar{display:none}.ring-samping button{flex:none;width:200px}}
+/* 2.5.0: status proyek berikon & berkelompok (urutan B: belum/terhenti · pelaksanaan · kepatuhan BPJSTK) */
+.st-ikon{flex:none;display:inline-block;vertical-align:-3px}
+.chip.st{display:inline-flex;align-items:center;gap:5px;padding:2px 10px 2px 5px}
+.st-belum{--st-bg:#F5F5F4;--st-tx:#44403C;--st-gr:#D6D3D1}.st-tunda{--st-bg:#FEF3C7;--st-tx:#92400E;--st-gr:#FCD34D}.st-batal{--st-bg:#FEE2E2;--st-tx:#991B1B;--st-gr:#FCA5A5}
+.st-jalan{--st-bg:#DBEAFE;--st-tx:#1E40AF;--st-gr:#93C5FD}.st-selesai{--st-bg:#DCFCE7;--st-tx:#166534;--st-gr:#86EFAC}
+.st-cek{--st-bg:#CCFBF1;--st-tx:#115E59;--st-gr:#5EEAD4}.st-bayar{--st-bg:#D9F2EE;--st-tx:#0F4F4A;--st-gr:#7CC8BE}
+.chip.st{background:var(--st-bg);color:var(--st-tx)}
+.st-sel{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.st-oleh{font-size:11.5px;color:var(--abu);line-height:1.3;max-width:230px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-oleh-nama{font-weight:600;color:#44403C}
+.st-tombol{display:inline-flex;align-items:center;gap:7px;min-width:196px;min-height:34px;padding:5px 9px 5px 8px;border:1px solid var(--st-gr,#D6D3D1);background:var(--st-bg,#fff);color:var(--st-tx,var(--teks));border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;text-align:left;white-space:nowrap}
+.st-tombol .st-teks{flex:1}.st-tombol .st-caret{flex:none;opacity:.7}
+.st-tombol:hover{filter:brightness(.97)}.st-tombol:focus-visible{outline:2px solid var(--biru);outline-offset:2px}
+.st-tombol[disabled]{opacity:.6;cursor:wait}.st-tombol.simpan .st-caret{animation:sp .8s linear infinite}
+.st-form .st-tombol{min-width:260px;min-height:40px;font-size:14px}
+.st-menu{position:fixed;z-index:90;background:#fff;border:1px solid var(--garis);border-radius:12px;box-shadow:0 12px 32px rgba(28,25,23,.18);padding:6px;overflow:auto;overscroll-behavior:contain}
+.st-grup{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--abu);padding:8px 10px 4px}
+.st-grup:not(:first-child){border-top:1px solid #F5F5F4;margin-top:4px;padding-top:9px}
+.st-opsi{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;border-radius:8px;padding:8px 10px;font:inherit;font-size:14px;color:var(--teks);cursor:pointer;text-align:left;min-height:38px}
+.st-opsi span{flex:1}.st-opsi:hover,.st-opsi:focus-visible{background:#FFF7ED;outline:none}.st-opsi.on{background:#F5F5F4;font-weight:700}
+.st-centang{color:var(--hijau);font-size:14px}
+.st-saring .st-pisah{width:1px;align-self:stretch;background:var(--garis);margin:2px 3px}
+.st-saring button{display:inline-flex;align-items:center;gap:5px}
+.st-saring button.on{background:#FFF7ED;border-color:var(--hijau);color:var(--hijau);font-weight:700;box-shadow:inset 0 0 0 1px var(--hijau)}
+.oleh-pilih{display:inline-flex;align-items:center;gap:8px}.oleh-pilih select{width:auto;min-width:170px;padding:6px 10px;font-size:13.5px}
+.oleh-baris{margin:2px 0 10px}
+.st-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.st-kpi .l{display:flex;align-items:center;gap:6px;color:var(--st-tx)}.st-kpi .n{color:var(--st-tx)}.st-kpi{border-left:4px solid var(--st-gr)}
+.riwayat{list-style:none;margin:0;padding:0}.riwayat li{padding:9px 0 9px 14px;border-left:2px solid var(--garis);position:relative}
+.riwayat li::before{content:"";position:absolute;left:-5px;top:15px;width:8px;height:8px;border-radius:50%;background:#A8A29E}
+.riwayat li:first-child::before{background:var(--hijau)}
+.rw-st{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.rw-panah{color:var(--abu)}.rw-oleh{font-size:13px;margin-top:3px}
+/* 2.5.0: Beranda Mitra bertab */
+.mb-kepala{margin:4px 0 2px}.mb-kepala h2{margin:0}.mb-ringkas{margin:0 0 10px}.mb-ket{margin:0 0 8px}
+.mb-tab{margin:0 0 12px;flex-wrap:wrap}.mb-tab button b{margin-left:4px;font-size:12px;background:#F5F5F4;color:var(--abu);border-radius:999px;padding:0 7px}.mb-tab button.on b{background:var(--hijau);color:#fff}
+.ringkas-kontak{display:inline-block;max-width:260px}
+@media(max-width:720px){.st-tombol{min-width:180px}.hp-kartu td .st-sel{align-items:flex-end}.hp-kartu td.st-kol{align-items:baseline}.oleh-pilih{width:100%}.oleh-pilih select{flex:1}
+.st-saring .st-pisah{display:none}.mb-tab{flex-wrap:nowrap;gap:6px}.mb-tab button{flex:1 1 auto;padding:6px 8px;font-size:13px;white-space:nowrap}.mb-tab button b{margin-left:2px}
+.chip-baris{align-items:center;justify-content:flex-end}}
+.chip-baris .muted{white-space:nowrap}
+/* 2.5.1: audit tabel — CV/PT muat di 1366 px, kartu di HP, menu "Lainnya" di HP petugas */
+.chip-baris.nw{flex-wrap:nowrap;white-space:nowrap;align-items:center}
+.tunggak-total .baris>span.muted{flex:1 1 320px}
+.nav .nav-lain{display:none}
+.nav-menu{position:fixed;right:8px;z-index:60;background:#fff;border:1px solid var(--garis);border-radius:12px;box-shadow:0 12px 32px rgba(28,25,23,.2);padding:6px;min-width:210px;display:flex;flex-direction:column;gap:2px}
+.nav-menu button{display:flex;align-items:center;gap:8px;border:0;background:none;text-align:left;padding:11px 12px;border-radius:8px;font:inherit;font-weight:600;color:var(--teks);cursor:pointer}
+.nav-menu button:hover,.nav-menu button:focus-visible{background:#FFF7ED;outline:none}.nav-menu button.on{color:var(--hijau);background:#FFEDD5}
+.nav-menu .badge{background:var(--merah);color:#fff;border-radius:10px;font-size:11px;padding:0 6px;margin-left:auto}
+@media(max-width:720px){.nav button.lebih{display:none}.nav .nav-lain{display:block}
+.hp-kartu td.teks-panjang,.hp-kartu td.judul-hp{min-width:0}.hp-kartu td.judul-hp{overflow-wrap:anywhere}.hp-kartu td[data-kosong]{display:none}
+.hp-kartu td input,.hp-kartu td select{max-width:62%}}
+.padat th,.padat td{padding-left:6px;padding-right:6px}.padat th:first-child,.padat td:first-child{padding-left:10px}.padat th:last-child,.padat td:last-child{padding-right:10px}
 </style>
 </head>
 <body>
@@ -559,7 +611,19 @@ var KitXls = (function () {
     if (!pilih) throw new Error('Lembar Excel kosong.');
     return { jenis: j, grid: pilih.grid, lembar: daftar.map(function (l) { return l.nama; }) };
   }
-  return { baca: baca, jenis: jenis };
+  /** 3 Des 2026 (MyTagihan 4.4.1): semua lembar → { jenis, lembar: [{ nama, grid }] } (xlsx/teks: tanpa lembar, dibaca pembaca lain). */
+  function bacaSemua(buf) {
+    var u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf), j = jenis(u8), daftar;
+    if (j === 'xlsx') return { jenis: j };
+    if (j === 'teks') return { jenis: j, teks: dekode(u8) };
+    try { daftar = j === 'biff' ? bacaBiff(u8) : j === 'xml' ? bacaXml(dekode(u8)) : bacaHtml(dekode(u8)); }
+    catch (e) {
+      if (/^File \.xls/.test(e.message)) throw e;
+      throw new Error('File .xls tidak bisa dibaca (rusak atau bentuknya tidak dikenal). Buka di Excel/WPS lalu Simpan Sebagai .xlsx atau CSV.');
+    }
+    return { jenis: j, lembar: daftar };
+  }
+  return { baca: baca, bacaSemua: bacaSemua, jenis: jenis };
 })();
 
 /* === kit:impor === */
@@ -1807,6 +1871,9 @@ var KitWilayah = (function () {
  *  - Hanya badan usaha; pemberi kerja non-badan usaha (skala MI / non-ASN) tanpa denda — diputuskan pemanggil (dendaOn).
  * Indeks bulan = tahun × 12 + (bulan − 1), sama dengan LENSA, Monitor, dan KitJakon.
  *
+ * 3 Des 2026 (LENSA 2.21): o.iuranPer = { indeks bulan: iuran } — iuran tiap bulan boleh berbeda (simulasi perubahan pekerja);
+ *   bulan yang tidak ada di daftar memakai o.iuran (iuran terbaru). Denda tiap bulan mengikuti iuran bulan itu.
+ *
  * Cicilan (keputusan 30 Nov 2026): dibayar per bulan iuran utuh, bulan tertua dulu; iuran bulan berjalan ikut sehingga
  * cicilan terakhir = lunas s.d. bulan berjalan; denda tiap bulan dihitung per tanggal bayar cicilannya; IBR mengurangi
  * cicilan pertama; denda periode lalu masuk cicilan pertama. Paling lambat dibayar tanggal 15 tiap bulan
@@ -1869,12 +1936,16 @@ var KitDenda = (function () {
     o = o || {};
     var hi = String(o.hariIni || ''), M0 = idx(hi), F = +o.mulaiIdx, iur = bulat2(o.iuran), dOn = o.dendaOn !== false;
     var dl = Math.max(0, bulat2(o.dendaLalu)), ibr = Math.max(0, bulat2(o.ibr)), mulai = o.mulai === 'depan' ? 'depan' : 'ini';
+    var per = o.iuranPer && typeof o.iuranPer === 'object' ? o.iuranPer : null;
+    function iuranM(m) { return per && per[m] !== undefined && per[m] !== null && isFinite(+per[m]) ? Math.max(0, bulat2(per[m])) : iur; }
     if (M0 === null || !isFinite(F)) return { ok: false, galat: 'Data bulan tunggakan tidak lengkap.' };
-    if (!(iur > 0)) return { ok: false, galat: 'Iuran terakhir belum ada, cicilan belum bisa dihitung.' };
+    var adaIuran = iur > 0;
+    if (per) for (var m0 = F; m0 <= M0 && !adaIuran; m0++) adaIuran = iuranM(m0) > 0;
+    if (!adaIuran) return { ok: false, galat: 'Iuran terakhir belum ada, cicilan belum bisa dihitung.' };
     if (F > M0) return { ok: false, galat: 'Tidak ada tunggakan iuran.' };
     // denda bila dilunasi hari ini (pembanding)
     var dendaLunas = 0;
-    for (var M = F; M <= M0; M++) dendaLunas += dOn ? denda(iur, umur(M, hi)) : 0;
+    for (var M = F; M <= M0; M++) dendaLunas += dOn ? denda(iuranM(M), umur(M, hi)) : 0;
     dendaLunas = bulat2(dendaLunas);
 
     var jadwal = [], galat = '';
@@ -1883,7 +1954,7 @@ var KitDenda = (function () {
       for (var k = 0; k < MAKS_CICILAN; k++) {
         var batas = batasCicilan(hi, mulai, k), Mt = idx(batas);
         while (next <= Mt) sisa.push(next++); // bulan iuran yang sudah wajib s.d. bulan cicilan (bulan berjalan ikut)
-        var calon = sisa.map(function (m) { return biayaBulan(m, batas, iur, dOn); });
+        var calon = sisa.map(function (m) { return biayaBulan(m, batas, iuranM(m), dOn); });
         var n = perCicilan(k, batas, calon, J);
         if (n === null) return null;
         var bs = calon.slice(0, n);
@@ -1911,7 +1982,7 @@ var KitDenda = (function () {
       });
       if (!jadwal) return { ok: false, galat: galat };
       if (jadwal.length && jadwal[jadwal.length - 1].belumLunas) {
-        var c12 = cicilan({ hariIni: hi, mulaiIdx: F, iuran: iur, dendaOn: dOn, dendaLalu: dl, ibr: ibr, cara: 'kali', kali: MAKS_CICILAN, mulai: mulai }), minimal = 0;
+        var c12 = cicilan({ hariIni: hi, mulaiIdx: F, iuran: iur, iuranPer: per, dendaOn: dOn, dendaLalu: dl, ibr: ibr, cara: 'kali', kali: MAKS_CICILAN, mulai: mulai }), minimal = 0;
         if (c12.ok) c12.jadwal.forEach(function (c) { if (c.jumlah > minimal) minimal = c.jumlah; });
         return { ok: false, minimal: minimal, galat: 'Dengan Rp ' + rupiah(nom) + ' per bulan, tunggakan belum lunas dalam ' + MAKS_CICILAN + ' kali cicilan (setiap bulan ada iuran baru).' +
           (minimal ? ' Paling sedikit ± Rp ' + rupiah(minimal) + ' per bulan (' + MAKS_CICILAN + ' kali), atau pilih "Berapa kali".' : ' Naikkan nominalnya atau pilih "Berapa kali".') };
@@ -1929,14 +2000,14 @@ var KitDenda = (function () {
     Object.keys(t).forEach(function (k) { t[k] = bulat2(t[k]); });
     var akhir = jadwal[jadwal.length - 1].bulan, lunasSd = akhir.length ? blth(akhir[akhir.length - 1].idx) : '';
     return { ok: true, jadwal: jadwal, total: t, dendaLunas: dendaLunas, tambahDenda: bulat2(Math.max(0, t.denda - dendaLunas)), lunasSd: lunasSd,
-      cara: o.cara === 'nominal' ? 'nominal' : 'kali', mulai: mulai, dendaOn: dOn, iuranBulan: iur };
+      cara: o.cara === 'nominal' ? 'nominal' : 'kali', mulai: mulai, dendaOn: dOn, iuranBulan: iur, iuranBeda: !!per };
   }
   function rupiah(n) {
     var s = bulat2(n).toFixed(2).split('.');
     return s[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + s[1];
   }
 
-  return { VERSI: '1.0', JATUH_TEMPO: JATUH_TEMPO, PERSEN: PERSEN, MAKS: MAKS, MAKS_CICILAN: MAKS_CICILAN,
+  return { VERSI: '1.1', JATUH_TEMPO: JATUH_TEMPO, PERSEN: PERSEN, MAKS: MAKS, MAKS_CICILAN: MAKS_CICILAN,
     idx: idx, blth: blth, umur: umur, umurIdx: umurIdx, pengali: pengali, denda: denda, berlakuSampai: berlakuSampai,
     batasCicilan: batasCicilan, cicilan: cicilan, labelBulan: labelBulan };
 })();
@@ -2116,7 +2187,7 @@ var KitPeta = {
  *  Yang disimpan: sambungan perangkat (alamat, idp, token), data awal terakhir (NIK sudah disamarkan server),
  *  galat yang belum terkirim. NIK utuh dan foto KTP TIDAK PERNAH disimpan di perangkat.
  * ---------------------------------------------------------------------- */
-var VERSI_APP = '2.4.5'; // 2.4.5 (30 Nov 2026): tunggakan CV memakai rumus denda bersama kit/denda.js (bulan lalu berdenda mulai tgl 16) + masa berlaku di WA rincian · 2.4.4: Ringkasan bermenu samping, kontak banyak CV ringkas + rincian, heat maps bercahaya · 2.4.3: tabel per halaman (10/25/50/100), kolom lebih lebar & rapi · 2.4.2: penonaktifan umum — petunjuk NPP, alamat wajib, petunjuk nama pimpinan, jarak tombol · 2.4.1: galat "Script error." tanpa rincian (dari luar aplikasi) tidak dicatat; waktu galat memakai jam setempat · 2.4.0: tampilan umum #penonaktifan (tanpa kode akses), penonaktifan disederhanakan, rekonsiliasi paket SIRUP ⇄ Proyek Jakon · 2.3.5: rincian tagihan CV s.d. bulan berjalan (sama dengan LENSA) · 2.3.4: kolom Gudang laporan Proyek Jakon — Menunggu (diambil LENSA ±1 jam) / Tersimpan G… · 2.3.3: istilah Peta → Maps, Peta panas → Heat maps · 2.3.2: denda periode lalu + sisa IBR → total tagihan CV · 2.3.1: total tunggakan (iuran + denda) di CV/PT · 2.3.0 (Tahap 7): Proyek Jakon Aktif + peta panas · 2.2.0 (LENSA Suite 5D): menu nyala/mati per peran dari Pusat Kendali LENSA
+var VERSI_APP = '2.5.1'; // 2.5.1 (8 Des 2026): audit tabel — CV/PT muat di layar 1366 px, 8 tabel jadi kartu di HP, tanda saring Pengajuan, menu "Lainnya" di HP petugas · 2.5.0 (8 Des 2026): Beranda Mitra bertab + tabel perusahaan per 10; pilihan baris 10/20/50/100; status proyek berikon & berkelompok (menu sendiri); nama pengubah + riwayat status (server 2.6.0) · 2.4.5 (30 Nov 2026): tunggakan CV memakai rumus denda bersama kit/denda.js (bulan lalu berdenda mulai tgl 16) + masa berlaku di WA rincian · 2.4.4: Ringkasan bermenu samping, kontak banyak CV ringkas + rincian, heat maps bercahaya · 2.4.3: tabel per halaman (10/25/50/100), kolom lebih lebar & rapi · 2.4.2: penonaktifan umum — petunjuk NPP, alamat wajib, petunjuk nama pimpinan, jarak tombol · 2.4.1: galat "Script error." tanpa rincian (dari luar aplikasi) tidak dicatat; waktu galat memakai jam setempat · 2.4.0: tampilan umum #penonaktifan (tanpa kode akses), penonaktifan disederhanakan, rekonsiliasi paket SIRUP ⇄ Proyek Jakon · 2.3.5: rincian tagihan CV s.d. bulan berjalan (sama dengan LENSA) · 2.3.4: kolom Gudang laporan Proyek Jakon — Menunggu (diambil LENSA ±1 jam) / Tersimpan G… · 2.3.3: istilah Peta → Maps, Peta panas → Heat maps · 2.3.2: denda periode lalu + sisa IBR → total tagihan CV · 2.3.1: total tunggakan (iuran + denda) di CV/PT · 2.3.0 (Tahap 7): Proyek Jakon Aktif + peta panas · 2.2.0 (LENSA Suite 5D): menu nyala/mati per peran dari Pusat Kendali LENSA
 var NAMA_DB = 'sigap_jakon', KUNCI_DB = 'state';
 var HARI_KUNCI = 7; // seperti aplikasi LENSA Suite lain: 7 hari tidak tersambung → data tersimpan tidak ditampilkan
 
@@ -2495,9 +2566,14 @@ function bacaBerkas(file) {
   });
 }
 
-/* 2.4.3: tabel per halaman (10 / 25 / 50 / 100 baris; pilihan diingat di perangkat ini, berlaku untuk semua tabel). */
-var PILIHAN_BARIS = [10, 25, 50, 100];
-function barisPerHalaman() { try { var n = +localStorage.getItem('sigap-baris'); return PILIHAN_BARIS.indexOf(n) >= 0 ? n : 10; } catch (e) { return 10; } }
+/* 2.4.3: tabel per halaman; pilihan diingat di perangkat ini, berlaku untuk semua tabel. 2.5.0: 10 / 20 / 50 / 100 (keputusan Hafidz 8 Des). */
+var PILIHAN_BARIS = [10, 20, 50, 100];
+function barisPerHalaman() {
+  try {
+    var n = +localStorage.getItem('sigap-baris'); if (PILIHAN_BARIS.indexOf(n) >= 0) return n;
+    var turun = PILIHAN_BARIS.filter(function (x) { return x <= n; }); return turun.length ? turun[turun.length - 1] : 10; // pilihan lama 25 → 20
+  } catch (e) { return 10; }
+}
 function nomorHalaman(hal, n) {
   var out = [];
   for (var i = 1; i <= n; i++) if (i === 1 || i === n || Math.abs(i - hal) <= 1) out.push(i); else if (out[out.length - 1] !== '…') out.push('…');
@@ -2526,8 +2602,8 @@ function tabel(el, rows, kolom, opt) {
           '<button type="button" data-hal="' + (hal + 1) + '"' + (hal >= nHal ? ' disabled' : '') + ' aria-label="Berikutnya">›</button></div>' : '') + '</div>';
     }
     // 2.0.1: opt.hp → di layar HP tiap baris tampil sebagai kartu (judul kolom di kiri), tidak perlu geser ke samping
-    html += '<div class="tbl-wrap' + (opt.hp ? ' hp-kartu' : '') + '"><div class="tbl-gulir"><table><thead><tr>' + kolom.map(function (k) { return '<th class="' + (k[2] || '') + '">' + esc(k[1]) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-      isi.map(function (r, i) { return '<tr class="' + (opt.klik ? 'klik' : '') + '" data-i="' + (awal + i) + '">' + kolom.map(function (k) { var v = typeof k[0] === 'function' ? k[0](r) : esc(r[k[0]]); return '<td class="' + (k[2] || '') + '" data-l="' + esc(k[1]) + '">' + v + '</td>'; }).join('') + '</tr>'; }).join('') +
+    html += '<div class="tbl-wrap' + (opt.hp ? ' hp-kartu' : '') + (opt.padat ? ' padat' : '') + '"><div class="tbl-gulir"><table><thead><tr>' + kolom.map(function (k) { return '<th class="' + (k[2] || '') + '">' + esc(k[1]) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      isi.map(function (r, i) { return '<tr class="' + (opt.klik ? 'klik' : '') + '" data-i="' + (awal + i) + '">' + kolom.map(function (k) { var v = typeof k[0] === 'function' ? k[0](r) : esc(r[k[0]]); return '<td class="' + (k[2] || '') + '" data-l="' + esc(k[1]) + '"' + (opt.hpRingkas && (v === '-' || v === '' || v == null) ? ' data-kosong' : '') + '>' + v + '</td>'; }).join('') + '</tr>'; }).join('') +
       '</tbody></table></div>' + kaki + '</div>';
   }
   el.innerHTML = html;
@@ -2582,13 +2658,41 @@ function kerangka(tabs) {
   $('#btnHapusAkses').onclick = function () { tanyaHapusAkses(); };
   $('#lnkPin').onclick = function (e) { e.preventDefault(); formPin(); };
   var nav = $('#nav');
-  nav.innerHTML = tabs.map(function (t) { return '<button data-t="' + t[0] + '">' + esc(t[1]) + (t[3] ? '<span class="badge">' + t[3] + '</span>' : '') + '</button>'; }).join('');
+  // 2.5.1: di HP menu bawah memuat 4 menu + "Lainnya" bila menu lebih dari 5 (petugas punya 9 menu)
+  var lebih = tabs.length > NAV_HP_MAKS ? tabs.slice(NAV_HP_MAKS - 1) : [];
+  var lencanaLain = lebih.reduce(function (n, t) { return n + (Number(t[3]) || 0); }, 0);
+  nav.innerHTML = tabs.map(function (t, i) { return '<button data-t="' + t[0] + '"' + (lebih.length && i >= NAV_HP_MAKS - 1 ? ' class="lebih"' : '') + '>' + esc(t[1]) + (t[3] ? '<span class="badge">' + t[3] + '</span>' : '') + '</button>'; }).join('') +
+    (lebih.length ? '<button type="button" class="nav-lain" id="navLain" aria-haspopup="menu" aria-expanded="false">Lainnya' + (lencanaLain ? '<span class="badge">' + lencanaLain + '</span>' : '') + '</button>' : '');
   var go = function (id) {
     if (!tabs.some(function (x) { return x[0] === id; })) { toast('Menu ini dimatikan oleh pengelola (LENSA PK).', true); id = tabs[0][0]; } // 5D
-    S.tab = id; $$('button', nav).forEach(function (b) { b.classList.toggle('on', b.dataset.t === id); }); var t = tabs.filter(function (x) { return x[0] === id; })[0]; $('#main').innerHTML = ''; t[2]($('#main')); window.scrollTo(0, 0); };
-  $$('button', nav).forEach(function (b) { b.onclick = function () { go(b.dataset.t); }; });
+    tutupNavLain();
+    S.tab = id; $$('button[data-t]', nav).forEach(function (b) { b.classList.toggle('on', b.dataset.t === id); });
+    if ($('#navLain')) $('#navLain').classList.toggle('on', lebih.some(function (x) { return x[0] === id; }));
+    var t = tabs.filter(function (x) { return x[0] === id; })[0]; $('#main').innerHTML = ''; t[2]($('#main')); window.scrollTo(0, 0); };
+  $$('button[data-t]', nav).forEach(function (b) { b.onclick = function () { go(b.dataset.t); }; });
+  if ($('#navLain')) $('#navLain').onclick = function () { bukaNavLain(this, lebih, go); };
   S.go = go;
   go(tabs.some(function (t) { return t[0] === S.tab; }) ? S.tab : tabs[0][0]);
+}
+
+var NAV_HP_MAKS = 5;
+function tutupNavLain() {
+  var m = document.getElementById('navMenu'); if (!m) return;
+  document.removeEventListener('pointerdown', m._luar, true); m.remove();
+  var b = document.getElementById('navLain'); if (b) b.setAttribute('aria-expanded', 'false');
+}
+/** 2.5.1: daftar menu tambahan di atas menu bawah HP. */
+function bukaNavLain(btn, lebih, go) {
+  if (document.getElementById('navMenu')) return tutupNavLain();
+  var m = document.createElement('div'); m.id = 'navMenu'; m.className = 'nav-menu'; m.setAttribute('role', 'menu');
+  m.innerHTML = lebih.map(function (t) { return '<button type="button" role="menuitem" data-t="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' : '') + '">' + esc(t[1]) + (t[3] ? '<span class="badge">' + t[3] + '</span>' : '') + '</button>'; }).join('');
+  document.body.appendChild(m);
+  m.style.bottom = (innerHeight - btn.closest('.nav').getBoundingClientRect().top + 6) + 'px';
+  btn.setAttribute('aria-expanded', 'true');
+  $$('button', m).forEach(function (b) { b.onclick = function () { go(b.dataset.t); }; });
+  m._luar = function (e) { if (!m.contains(e.target) && e.target !== btn && !btn.contains(e.target)) tutupNavLain(); };
+  document.addEventListener('pointerdown', m._luar, true);
+  m.querySelector('button').focus();
 }
 
 /** 2.0: data awal terakhir disimpan di IndexedDB (NIK sudah disamarkan server), bukan localStorage. */
@@ -2698,10 +2802,10 @@ function ringPemenang(w, masalah) {
   var urut = { 'Menunggak': 0, 'Nonaktif': 1, 'Belum terdaftar / perlu cek': 2 };
   masalah.sort(function (a, b) { return (urut[a.StatusCV] || 9) - (urut[b.StatusCV] || 9) || (b.NilaiKontrak || b.Pagu || 0) - (a.NilaiKontrak || a.Pagu || 0); });
   tabel($('#prio', w), masalah, [
-    ['Pemenang', 'Pemenang', 'judul-hp'], [function (r) { return chip(r.StatusCV); }, 'Status CV'], ['NamaPaket', 'Paket', 'teks-panjang'], ['Satker', 'Satker', 'teks-panjang'],
-    [function (r) { return jt(r.NilaiKontrak || r.Pagu); }, 'Nilai', 'num'], [function (r) { return chip(r.StatusPemkab); }, 'Status proyek'],
+    ['Pemenang', 'Pemenang', 'judul-hp'], [function (r) { return chip(r.StatusCV); }, 'Status CV'], ['NamaPaket', 'Paket', 'teks-panjang'], ['Satker', 'Satker'],
+    [function (r) { return jt(r.NilaiKontrak || r.Pagu); }, 'Nilai', 'num'], [function (r) { return chipStatus(statusPaket(r)); }, 'Status proyek', 'st-kol'],
     [function (r) { return r.KontakCV ? '<a class="btn wa kecil" target="_blank" href="' + esc(waLink(r.KontakCV, pesanTagih(r))) + '" onclick="event.stopPropagation()">WA</a>' : ''; }, '']
-  ], { id: 'prio', hp: 1, klik: detailPaket, csv: 'prioritas-tindak-lanjut', kosong: 'Tidak ada pemenang bermasalah. Mantap!' });
+  ], { id: 'prio', hp: 1, padat: 1, klik: detailPaket, csv: 'prioritas-tindak-lanjut', kosong: 'Tidak ada pemenang bermasalah. Mantap!' });
 }
 
 function pesanTagih(p) {
@@ -2743,8 +2847,9 @@ function ownerCv(el) {
       [function (r) { return r.BulanTunggak === '' || r.BulanTunggak == null ? '-' : esc(r.BulanTunggak); }, 'Bln tunggak', 'num'],
       [function (r) { return rp(r._iuranTg); }, 'Iuran', 'num'], [function (r) { return rp(r._dendaTg); }, 'Denda', 'num'], [function (r) { return r._ibrTg ? '− ' + rp(r._ibrTg) : '-'; }, 'IBR', 'num'], [function (r) { return r._totalTg ? '<b>' + rp(r._totalTg) + '</b>' : '-'; }, 'Total tagihan', 'num'],
       [function (r) { return r._paket || '-'; }, 'Paket', 'num'],
-      [function (r) { return chipProyek(r._stPj) + (r._pj ? ' <span class="muted">' + r._pj + '</span>' : ''); }, 'Proyek Jakon'], ['KecKantor', 'Kec. kantor'], ['DiLENSA', 'Di data KC'], ['Pembina', 'Pembina'], ['Sumber', 'Sumber']],
-      { id: 'cv', klik: detailCv, csv: 'cv-jakon', csvKolom: [['Nama', 'Nama'], ['NPP', 'NPP'], ['Status', 'Status'], ['BulanTunggak', 'Bulan tunggak'], ['_iuranTg', 'Iuran s.d. bulan berjalan'], ['_dendaTg', 'Denda (perkiraan + periode lalu)'], ['_ibrTg', 'Sisa IBR'], ['_totalTg', 'Total tagihan'], ['_paket', 'Jumlah paket'], ['_stPj', 'Proyek Jakon'], ['_pj', 'Proyek Jakon aktif'], ['KecKantor', 'Kecamatan kantor'], ['DesaKantor', 'Desa kantor'], ['DiLENSA', 'Di data KC'], ['Pembina', 'Pembina'], ['Kontak', 'Kontak'], ['PelaksanaNama', 'Pelaksana'], ['PelaksanaHP', 'HP pelaksana'], ['AdminNama', 'Admin'], ['AdminHP', 'HP admin'], ['DirekturNama', 'Direktur'], ['DirekturHP', 'HP direktur'], ['Alamat', 'Alamat'], ['Catatan', 'Catatan']] });
+      [function (r) { return '<span class="chip-baris nw">' + chipProyek(r._stPj) + (r._pj ? '<span class="muted" title="Proyek Jakon aktif">' + r._pj + '</span>' : '') + '</span>'; }, 'Proyek Jakon'], ['KecKantor', 'Kec. kantor'], ['Pembina', 'Pembina'],
+      [function (r) { return !r.Sumber && r.DiLENSA === 'Ya' ? '-' : '<div>' + esc(r.Sumber || '-') + (r.DiLENSA !== 'Ya' ? '<div class="muted">belum di data KC</div>' : '') + '</div>'; }, 'Sumber']], // 2.5.1: "Di data KC" digabung ke Sumber agar muat di layar 1366 px
+      { id: 'cv', hp: 1, hpRingkas: 1, padat: 1, klik: detailCv, csv: 'cv-jakon', csvKolom: [['Nama', 'Nama'], ['NPP', 'NPP'], ['Status', 'Status'], ['BulanTunggak', 'Bulan tunggak'], ['_iuranTg', 'Iuran s.d. bulan berjalan'], ['_dendaTg', 'Denda (perkiraan + periode lalu)'], ['_ibrTg', 'Sisa IBR'], ['_totalTg', 'Total tagihan'], ['_paket', 'Jumlah paket'], ['_stPj', 'Proyek Jakon'], ['_pj', 'Proyek Jakon aktif'], ['KecKantor', 'Kecamatan kantor'], ['DesaKantor', 'Desa kantor'], ['DiLENSA', 'Di data KC'], ['Pembina', 'Pembina'], ['Kontak', 'Kontak'], ['PelaksanaNama', 'Pelaksana'], ['PelaksanaHP', 'HP pelaksana'], ['AdminNama', 'Admin'], ['AdminHP', 'HP admin'], ['DirekturNama', 'Direktur'], ['DirekturHP', 'HP direktur'], ['Alamat', 'Alamat'], ['Catatan', 'Catatan']] });
   };
   filterChips($('#fCv'), 'cvSt', [['Semua', d.cv.length]].concat(STATUS_CV.map(function (s) { return [s, st[s] || 0]; })), render);
   filterChips($('#fCvPj'), 'cvPj', [['Semua proyek', d.cv.length]].concat(STATUS_PROYEK_CV.map(function (s) { return [s, stPj[s] || 0]; })), render);
@@ -2788,39 +2893,43 @@ function ownerProyek(el) {
   if (S.f.pkMode === 'jakon') return ownerProyekJakon(el); // 2.3.0 (Tahap 7)
   if (S.f.pkMode === 'rekon') return ownerRekon(el); // 2.4.0: rekonsiliasi paket ⇄ Proyek Jakon
   var d = S.d;
-  el.innerHTML = '<h2>Proyek konstruksi</h2><div class="filters" id="fPk"></div><div class="filters" id="fPk2"></div><div id="tPk"></div>';
+  el.innerHTML = '<h2>Proyek konstruksi</h2><div class="filters" id="fPk"></div><div class="filters" id="fPk2"></div><div class="baris oleh-baris">' + pilihPengubah('pkOleh', d.paket, S.f.pkOleh) + '</div><div id="tPk"></div>';
   var opsi = ['Semua', 'Bermasalah', 'Nama perlu dicek', 'Belum ada pemenang', 'Ada pemenang'];
   var render = function () {
     var f = S.f.pkFil || 'Semua', f2 = S.f.pkSt || 'Semua status';
-    var rows = d.paket.filter(function (p) {
+    var dasar = d.paket.filter(function (p) {
       if (f === 'Bermasalah' && !(p.Pemenang && p.StatusCV && p.StatusCV !== 'Terdaftar aktif')) return false;
       if (f === 'Nama perlu dicek' && !/^(Mirip|Tidak ada)/.test(p.StatusCocok || '')) return false;
       if (f === 'Belum ada pemenang' && p.Pemenang) return false;
       if (f === 'Ada pemenang' && !p.Pemenang) return false;
-      if (f2 !== 'Semua status' && (p.StatusPemkab || 'Belum dimulai') !== f2) return false;
-      return true;
+      return cocokPengubah(p, S.f.pkOleh);
     });
+    saringStatus($('#fPk2'), 'pkSt', dasar, 'Semua status', render); // 2.5.0: berikon, berkelompok, dengan jumlah
+    var rows = dasar.filter(function (p) { return f2 === 'Semua status' || statusPaket(p) === f2; });
     tabel($('#tPk'), rows, [[function (r) { return esc(r.KodeRUP || '-'); }, 'Kode RUP'], ['NamaPaket', 'Paket', 'judul-hp'], ['Satker', 'Satker'], [function (r) { return jt(r.NilaiKontrak || r.Pagu); }, 'Nilai', 'num'], ['Tahap', 'Tahap'],
       [function (r) { return esc(r.Pemenang || '-') + (r.StatusCocok && r.StatusCocok !== 'Cocok' ? '<br><span class="muted">' + esc(r.StatusCocok) + '</span>' : ''); }, 'Pemenang'],
-      [function (r) { return chip(r.StatusCV); }, 'Status CV'], [function (r) { return chip(r.StatusPemkab || 'Belum dimulai'); }, 'Status proyek']],
-      { id: 'pk', klik: detailPaket, csv: 'proyek-konstruksi', csvKolom: [['KodeRUP', 'Kode RUP'], ['KodePaket', 'Kode paket'], ['Sumber', 'Sumber'], ['Tahun', 'Tahun'], ['Satker', 'Satker'], ['NamaPaket', 'Nama paket'], ['JenisPengadaan', 'Jenis'], ['Metode', 'Metode'], ['Pagu', 'Pagu'], ['NilaiKontrak', 'Nilai kontrak'], ['Pemenang', 'Pemenang'], ['StatusCV', 'Status CV'], ['StatusPemkab', 'Status proyek'], ['PerkiraanRealisasi', 'Perkiraan realisasi'], ['KetPemkab', 'Keterangan']] });
+      [function (r) { return chip(r.StatusCV); }, 'Status CV'], [function (r) { return '<div class="st-sel">' + chipStatus(statusPaket(r)) + barisPengubah(r) + '</div>'; }, 'Status proyek', 'st-kol']],
+      { id: 'pk', hp: 1, klik: detailPaket, csv: 'proyek-konstruksi', csvKolom: [['KodeRUP', 'Kode RUP'], ['KodePaket', 'Kode paket'], ['Sumber', 'Sumber'], ['Tahun', 'Tahun'], ['Satker', 'Satker'], ['NamaPaket', 'Nama paket'], ['JenisPengadaan', 'Jenis'], ['Metode', 'Metode'], ['Pagu', 'Pagu'], ['NilaiKontrak', 'Nilai kontrak'], ['Pemenang', 'Pemenang'], ['StatusCV', 'Status CV'], ['StatusPemkab', 'Status proyek'], ['PerkiraanRealisasi', 'Perkiraan realisasi'], ['KetPemkab', 'Keterangan'], ['DitandaiOleh', 'Diubah oleh'], ['DitandaiPada', 'Diubah pada']] });
   };
   filterChips($('#fPk'), 'pkFil', opsi, render);
-  filterChips($('#fPk2'), 'pkSt', ['Semua status'].concat(S.d.info.statusPemkab), render);
+  $('#pkOleh').onchange = function () { S.f.pkOleh = this.value; render(); };
   render();
   pilihModeProyek(el);
 }
 
 function formTandai(p, stAwal) {
   var pilih = stAwal || p.StatusPemkab || 'Belum dimulai';
-  return '<h3 style="margin-top:16px">Status pelaksanaan</h3><label class="f">Status</label><select id="tSt">' + S.d.info.statusPemkab.map(function (s) { return '<option ' + (pilih === s ? 'selected' : '') + '>' + s + '</option>'; }).join('') + '</select>' +
+  // 2.5.0: menu status berikon & berkelompok (nilai di input tersembunyi #tSt)
+  return '<h3 style="margin-top:16px">Status pelaksanaan</h3><label class="f">Status</label><input type="hidden" id="tSt" value="' + esc(pilih) + '"><div class="st-form">' + kotakStatus(pilih, { untuk: 'tSt' }) + '</div>' +
     '<div id="tPerkW"><label class="f">Perkiraan realisasi (bulan & tahun)</label><input type="month" id="tPerk" value="' + esc(p.PerkiraanRealisasi || '') + '"></div>' +
     '<label class="f">Keterangan <small id="tKetHint"></small></label><textarea id="tKet">' + esc(p.KetPemkab || '') + '</textarea>' +
     '<div id="tBuktiW"><label class="f">Bukti bayar BPJSTK <small>(opsional, PDF/JPG)</small></label><input type="file" id="tBukti" accept="application/pdf,image/*">' + (p.BuktiURL ? '<div class="muted">Sudah ada: <a target="_blank" href="' + esc(p.BuktiURL) + '">lihat bukti</a></div>' : '') + '</div>';
 }
 function pasangTandai(bg, p, after) {
   var sync = function () { var v = $('#tSt', bg).value; $('#tPerkW', bg).classList.toggle('hidden', v !== 'Ditunda'); $('#tBuktiW', bg).classList.toggle('hidden', STATUS_REAL.indexOf(v) < 0); $('#tKetHint', bg).textContent = v === 'Ditunda' || v === 'Dibatalkan' ? '(wajib: alasannya)' : '(opsional)'; };
-  $('#tSt', bg).onchange = sync; sync();
+  var tb = $('[data-untuk="tSt"]', bg);
+  pasangKotakStatus(tb, function (v) { $('#tSt', bg).value = v; setTombolStatus(tb, v); sync(); });
+  sync();
   $('#tSimpan', bg).onclick = function () {
     var btn = this, f = $('#tBukti', bg).files[0];
     var p1 = call('tandaiPaket', { id: p.ID, status: $('#tSt', bg).value, perkiraan: $('#tPerk', bg).value, ket: $('#tKet', bg).value });
@@ -2836,12 +2945,14 @@ function detailPaket(p, stAwal) {
     '<table><tbody>' + [['Satker', p.Satker], ['Kode RUP / paket', (p.KodeRUP || '-') + ' / ' + (p.KodePaket || '-')], ['Jenis / metode', (p.JenisPengadaan || '-') + ' / ' + (p.Metode || '-')], ['Pagu', rp(p.Pagu)], ['Nilai kontrak', rp(p.NilaiKontrak)], ['Tahap', p.Tahap], ['Lokasi', p.Lokasi], ['Sumber', p.Sumber || ''], ['Pemenang', p.Pemenang || '-']]
       .filter(function (x) { return x[1] !== undefined && x[1] !== '' && x[1] !== '-' && x[1] !== '- / -'; }).map(function (x) { return '<tr><th style="width:38%">' + esc(x[0]) + '</th><td>' + esc(x[1]) + '</td></tr>'; }).join('') +
     (p.KetPemkab ? '<tr><th>Keterangan</th><td>' + esc(p.KetPemkab) + '</td></tr>' : '') +
-    '<tr><th>Status CV</th><td>' + (chip(p.StatusCV) || '-') + '</td></tr>' + (p.DitandaiPada ? '<tr><th>Terakhir ditandai</th><td>' + esc(p.DitandaiPada) + (p.DitandaiOleh ? ' oleh ' + esc(p.DitandaiOleh) : '') + '</td></tr>' : '') + '</tbody></table>' +
+    '<tr><th>Status CV</th><td>' + (chip(p.StatusCV) || '-') + '</td></tr>' + '<tr><th>Status proyek</th><td>' + chipStatus(statusPaket(p)) + '</td></tr>' + '</tbody></table>' +
     (owner && p.Pemenang ? '<label class="f">Tautkan pemenang ke CV <small>(' + esc(p.StatusCocok || '-') + ')</small></label><div class="baris"><select id="pCv" style="flex:1">' + cvOpt + '</select><button class="btn" id="pTaut">Simpan tautan</button></div>' : '') +
     '<h3 style="margin-top:16px">Lokasi proyek</h3><div id="pLok"></div>' +
     formTandai(p, stAwal) +
+    '<h3 style="margin-top:16px">Riwayat status</h3><div id="pRiw" class="riwayat-wadah"></div>' + // 2.6.0
     '<div class="aksi">' + (owner && p.KontakCV ? '<a class="btn wa" target="_blank" href="' + esc(waLink(p.KontakCV, pesanTagih(p))) + '">WA ke CV</a>' : '') + '<button class="btn" data-tutup>Tutup</button><button class="btn utama" id="tSimpan">Simpan status</button></div>', function (bg) {
       pasangTandai(bg, p);
+      pasangRiwayatStatus($('#pRiw', bg), p);
       pasangLokasi($('#pLok', bg), 'Proyek', p, { peta: true });
       if ($('#pTaut', bg)) $('#pTaut', bg).onclick = function () { busy(this, call('tautkanPaket', { paketId: p.ID, cvId: $('#pCv', bg).value })).then(function () { bg.remove(); toast('Tautan tersimpan'); return muatUlang(true); }).catch(function () { }); };
     });
@@ -2849,11 +2960,12 @@ function detailPaket(p, stAwal) {
 
 function ownerPengajuan(el) {
   var d = S.d, st = hitung(d.pengajuan, function (p) { return p.Status; });
+  if (!S.f.pgSt) S.f.pgSt = 'Diajukan'; // 2.5.1: tombol "Semua" tidak lagi menyala saat yang tampil hanya "Diajukan"
   el.innerHTML = '<h2>Pengajuan dari CV/PT</h2><div class="filters" id="fPg"></div><div id="lPg"></div>';
   var render = function () {
     var f = S.f.pgSt || 'Diajukan';
     var rows = d.pengajuan.filter(function (p) { return f === 'Semua' || p.Status === f; });
-    tabel($('#lPg'), rows, [['ID', 'Nomor'], ['Jenis', 'Jenis'], ['NamaPK', 'Perusahaan', 'judul-hp'], [function (r) { return esc(namaPengaju(r)); }, 'Oleh'], [function (r) { return chip(r.Status); }, 'Status'], ['Diperbarui', 'Diperbarui']], { id: 'pg', klik: detailPengajuan, kosong: 'Tidak ada pengajuan dengan status ini' });
+    tabel($('#lPg'), rows, [['ID', 'Nomor'], ['Jenis', 'Jenis'], ['NamaPK', 'Perusahaan', 'judul-hp'], [function (r) { return esc(namaPengaju(r)); }, 'Oleh'], [function (r) { return chip(r.Status); }, 'Status'], ['Diperbarui', 'Diperbarui']], { id: 'pg', hp: 1, klik: detailPengajuan, kosong: 'Tidak ada pengajuan dengan status ini' });
   };
   filterChips($('#fPg'), 'pgSt', [['Diajukan', st['Diajukan'] || 0], ['Perlu perbaikan', st['Perlu perbaikan'] || 0], ['Diverifikasi', st['Diverifikasi'] || 0], ['Selesai', st['Selesai'] || 0], ['Ditolak', st['Ditolak'] || 0], ['Draf', st['Draf'] || 0], ['Semua', d.pengajuan.length]], render);
   render();
@@ -2874,8 +2986,8 @@ function ownerAkses(el) {
 function ownerSetelan(el) {
   var d = S.d;
   el.innerHTML = '<div class="baris"><h2>Pengaturan</h2><span class="sp"></span><button class="btn" id="bLog">Lihat log aktivitas</button></div><div class="info kuning">Nilai bertanda "Diisi otomatis" sebaiknya tidak diubah. Kunci API tersimpan di Sheet Anda dan tidak ditampilkan.</div><div id="tCfg"></div>';
-  tabel($('#tCfg'), d.config, [['Kunci', 'Kunci'], [function (r) { return '<input type="text" value="' + esc(r.Nilai) + '" data-k="' + esc(r.Kunci) + '" ' + (/^(FOLDER_|TPL_)/.test(r.Kunci) ? 'disabled' : '') + '>'; }, 'Nilai'], ['Keterangan', 'Keterangan']], {
-    id: 'cfg', semua: 1, onRender: function (w) {
+  tabel($('#tCfg'), d.config, [['Kunci', 'Kunci', 'judul-hp'], [function (r) { return '<input type="text" value="' + esc(r.Nilai) + '" data-k="' + esc(r.Kunci) + '" ' + (/^(FOLDER_|TPL_)/.test(r.Kunci) ? 'disabled' : '') + '>'; }, 'Nilai'], ['Keterangan', 'Keterangan']], {
+    id: 'cfg', semua: 1, hp: 1, onRender: function (w) {
       $$('input[data-k]', w).forEach(function (i) {
         i.onchange = function () { if (i.value === '••••••') return; call('simpanConfig', { kunci: i.dataset.k, nilai: i.value }).then(function () { toast(i.dataset.k + ' tersimpan'); }).catch(function (e) { toast(e.message, true); }); };
       });
@@ -2925,8 +3037,11 @@ function pemkabRekap(el) {
   var kpi = function (n, l, cls, go, sub) { return '<div class="kpi klik ' + (cls || '') + '" data-go="' + esc(go) + '" title="Klik untuk melihat daftarnya"><div class="n">' + n + '</div><div class="l">' + esc(l) + (sub ? '<br>' + esc(sub) : '') + '</div></div>'; };
   el.innerHTML = '<h2>Rekap proyek konstruksi ' + esc(d.info.tahun || '') + '</h2><p class="muted" style="margin-top:-6px">Klik kartu atau nama satker untuk melihat daftar proyeknya.</p>' +
     '<div class="grid">' + kpi(pk.length, 'Paket konstruksi', '', 'semua', jt(nilai(pk))) + kpi(pk.length - berp.length, 'Rencana, belum ada pemenang', '', 'k:Belum ada pemenang') + kpi(berp.length, 'Sudah ada pemenang', 'biru', 'k:Ada pemenang') +
-      kpi(real.length, 'Terealisasi', 'hijau', 'k:Terealisasi', pct + '% dari yang berpemenang') + kpi(st['Sudah checklist'] || 0, 'Sudah checklist', 'hijau', 's:Sudah checklist') + kpi(st['Pembayaran BPJSTK'] || 0, 'Pembayaran BPJSTK', 'hijau', 's:Pembayaran BPJSTK') +
-      kpi(st['Ditunda'] || 0, 'Ditunda', 'oranye', 's:Ditunda') + kpi(st['Dibatalkan'] || 0, 'Dibatalkan', 'merah', 's:Dibatalkan') + '</div>' +
+      kpi(real.length, 'Terealisasi', 'hijau', 'k:Terealisasi', pct + '% dari yang berpemenang') + '</div>' +
+    // 2.5.0: kartu per status mengikuti kelompok & warna menu status
+    '<div class="grid st-grid" style="margin-top:10px">' + ['Ditunda', 'Dibatalkan', 'Berjalan', 'Selesai', 'Sudah checklist', 'Pembayaran BPJSTK'].map(function (s) {
+      return '<div class="kpi klik st-kpi ' + GAYA_STATUS[s].k + '" data-go="s:' + esc(s) + '" title="Klik untuk melihat daftarnya"><div class="n">' + (st[s] || 0) + '</div><div class="l">' + ikonStatus(s, 15) + esc(s) + '</div></div>';
+    }).join('') + '</div>' +
     '<div class="kartu" style="margin-top:12px"><b>Realisasi dari paket berpemenang</b><div class="bar" style="margin-top:8px"><i style="width:' + pct + '%"></i></div><div class="muted" style="margin-top:4px">' + real.length + ' dari ' + berp.length + ' paket</div></div>' +
     '<h3>Status kepesertaan CV pemenang</h3><div class="grid">' + STATUS_CV.map(function (s) { return kpi(cvSt[s] || 0, s, s === 'Terdaftar aktif' ? 'hijau' : s === 'Menunggak' ? 'merah' : s === 'Nonaktif' ? '' : 'oranye', 'cv:' + s); }).join('') + '</div>' +
     '<h3>Per satuan kerja</h3><div id="tSat"></div><h3>Proyek ditunda</h3><div id="tTunda"></div>';
@@ -2944,7 +3059,7 @@ function pemkabRekap(el) {
     { id: 'sat', hp: 1, csv: 'rekap-per-satker', csvKolom: [['Satker', 'Satuan kerja'], ['Paket', 'Paket'], ['Nilai', 'Nilai'], ['Realisasi', 'Terealisasi'], ['Checklist', 'Sudah checklist'], ['Bayar', 'Pembayaran BPJSTK'], ['Ditunda', 'Ditunda']],
       klik: function (r) { bukaProyekPemkab({ satker: r.Satker }); } });
   tabel($('#tTunda'), pk.filter(function (p) { return p.StatusPemkab === 'Ditunda'; }).sort(function (a, b) { return String(a.PerkiraanRealisasi).localeCompare(b.PerkiraanRealisasi); }),
-    [['NamaPaket', 'Paket'], ['Satker', 'Satker'], [function (r) { return esc(bln(r.PerkiraanRealisasi)); }, 'Perkiraan realisasi'], ['KetPemkab', 'Keterangan']], { id: 'tunda', klik: detailPaket, kosong: 'Tidak ada proyek ditunda' });
+    [['NamaPaket', 'Paket', 'judul-hp'], ['Satker', 'Satker'], [function (r) { return esc(bln(r.PerkiraanRealisasi)); }, 'Perkiraan realisasi'], ['KetPemkab', 'Keterangan', 'teks-panjang']], { id: 'tunda', hp: 1, klik: detailPaket, kosong: 'Tidak ada proyek ditunda' });
 }
 
 var URUT_PROYEK = { 'Nilai terbesar': function (a, b) { return (Number(b.NilaiKontrak) || Number(b.Pagu) || 0) - (Number(a.NilaiKontrak) || Number(a.Pagu) || 0); },
@@ -2954,23 +3069,25 @@ var URUT_PROYEK = { 'Nilai terbesar': function (a, b) { return (Number(b.NilaiKo
 
 /** 2.0.1: Pemkab menandai status langsung dari baris; Ditunda/Dibatalkan tetap lewat jendela (perlu alasan). */
 function pilihStatusBaris(r) {
-  if (S.me.hak === 'Lihat') return chip(r.StatusPemkab || 'Belum dimulai');
-  var cur = r.StatusPemkab || 'Belum dimulai';
-  return '<div><select class="st-baris" data-st="' + esc(r.ID) + '" onclick="event.stopPropagation()" aria-label="Status proyek">' + S.d.info.statusPemkab.map(function (s) { return '<option' + (s === cur ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select>' +
-    (r.PerkiraanRealisasi ? '<div class="muted">perkiraan ' + esc(bln(r.PerkiraanRealisasi)) + '</div>' : '') + '</div>';
+  var cur = statusPaket(r);
+  var bawah = (r.PerkiraanRealisasi ? '<div class="muted">perkiraan ' + esc(bln(r.PerkiraanRealisasi)) + '</div>' : '') + barisPengubah(r); // 2.6.0: siapa yang terakhir mengubah
+  if (S.me.hak === 'Lihat') return '<div class="st-sel">' + chipStatus(cur) + bawah + '</div>';
+  return '<div class="st-sel">' + kotakStatus(cur, { id: r.ID }) + bawah + '</div>';
 }
+/** 2.5.0: menu status berikon; Ditunda/Dibatalkan tetap lewat jendela (perlu alasan). */
 function pasangStatusBaris(w, ulang) {
-  $$('select[data-st]', w).forEach(function (sel) {
-    var p = S.d.paket.filter(function (x) { return x.ID === sel.dataset.st; })[0], lama = p.StatusPemkab || 'Belum dimulai';
-    sel.onchange = function () {
-      var v = sel.value;
-      if (v === 'Ditunda' || v === 'Dibatalkan') { sel.value = lama; return detailPaket(p, v); }
-      sel.disabled = true;
-      call('tandaiPaket', { id: p.ID, status: v }).then(function () {
-        p.StatusPemkab = v; p.PerkiraanRealisasi = ''; lama = v; simpanCache(S.d);
+  $$('[data-stbtn][data-st]', w).forEach(function (btn) {
+    var p = S.d.paket.filter(function (x) { return x.ID === btn.dataset.st; })[0];
+    pasangKotakStatus(btn, function (v) {
+      if (v === 'Ditunda' || v === 'Dibatalkan') return detailPaket(p, v);
+      btn.disabled = true; setTombolStatus(btn, v); btn.classList.add('simpan');
+      call('tandaiPaket', { id: p.ID, status: v }).then(function (h) {
+        p.StatusPemkab = v; p.PerkiraanRealisasi = '';
+        if (h && h.DitandaiOleh) { p.DitandaiOleh = h.DitandaiOleh; p.DitandaiPada = h.DitandaiPada; }
+        simpanCache(S.d);
         toast('Status "' + p.NamaPaket.slice(0, 40) + '" → ' + v); ulang();
-      }).catch(function () { sel.value = lama; sel.disabled = false; });
-    };
+      }).catch(function () { btn.disabled = false; btn.classList.remove('simpan'); setTombolStatus(btn, statusPaket(p)); });
+    });
   });
 }
 
@@ -2979,23 +3096,24 @@ function pemkabProyek(el) {
   var satker = Object.keys(hitung(d.paket, function (p) { return p.Satker || '(tanpa satker)'; })).sort();
   el.innerHTML = '<h2>Proyek konstruksi</h2><p class="muted">Ubah status langsung di kotak <b>Status proyek</b> tiap baris: berjalan, sudah checklist, pembayaran BPJSTK, selesai. Untuk <b>ditunda</b> (dengan perkiraan bulan realisasi) atau <b>dibatalkan</b>, jendela keterangan akan terbuka. Klik baris untuk rincian proyek.</p>' +
     '<div class="baris" style="margin-bottom:8px;flex-wrap:wrap"><select id="ppSat" style="flex:1;min-width:200px"><option value="">Semua satuan kerja</option>' + satker.map(function (k) { return '<option' + (S.f.ppSat === k ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('') + '</select>' +
-    '<select id="ppUrut" style="width:auto">' + Object.keys(URUT_PROYEK).map(function (k) { return '<option' + ((S.f.ppUrut || 'Nilai terbesar') === k ? ' selected' : '') + '>Urut: ' + esc(k) + '</option>'; }).join('') + '</select></div>' +
+    '<select id="ppUrut" style="width:auto">' + Object.keys(URUT_PROYEK).map(function (k) { return '<option' + ((S.f.ppUrut || 'Nilai terbesar') === k ? ' selected' : '') + '>Urut: ' + esc(k) + '</option>'; }).join('') + '</select>' +
+    pilihPengubah('ppOleh', d.paket, S.f.ppOleh) + '</div>' +
     '<div id="ppKhusus"></div><div class="filters" id="fPp"></div><div id="tPp"></div>';
   var gambar = function () {
     var khusus = S.f.ppKhusus, sat = S.f.ppSat || '';
     $('#ppKhusus').innerHTML = khusus ? '<div class="info">Saringan dari Rekap: <b>' + esc(khusus) + '</b> <button class="btn kecil" id="ppHapusK">✕ hapus saringan</button></div>' : '';
     if (khusus) $('#ppHapusK').onclick = function () { S.f.ppKhusus = ''; gambar(); };
-    var dasar = d.paket.filter(function (p) { return (!sat || (p.Satker || '(tanpa satker)') === sat) && (!khusus || FILTER_KHUSUS[khusus](p)); });
-    var st = hitung(dasar, function (p) { return p.StatusPemkab || 'Belum dimulai'; });
-    filterChips($('#fPp'), 'ppSt', [['Semua', dasar.length]].concat(d.info.statusPemkab.map(function (s) { return [s, st[s] || 0]; })), gambar);
+    var dasar = d.paket.filter(function (p) { return (!sat || (p.Satker || '(tanpa satker)') === sat) && (!khusus || FILTER_KHUSUS[khusus](p)) && cocokPengubah(p, S.f.ppOleh); });
+    saringStatus($('#fPp'), 'ppSt', dasar, 'Semua', gambar); // 2.5.0: berikon & berkelompok
     var f = S.f.ppSt || 'Semua';
     var rows = dasar.filter(function (p) { return f === 'Semua' || (p.StatusPemkab || 'Belum dimulai') === f; }).sort(URUT_PROYEK[S.f.ppUrut || 'Nilai terbesar']);
     tabel($('#tPp'), rows, [[function (r) { return esc(r.KodeRUP || '-'); }, 'Kode RUP'], ['NamaPaket', 'Paket', 'judul-hp'], ['Satker', 'Satker'], [function (r) { return jt(r.NilaiKontrak || r.Pagu); }, 'Nilai', 'num'], [function (r) { return esc(r.Pemenang || '-'); }, 'Pemenang'], [function (r) { return chip(r.StatusCV); }, 'Status CV'],
-      [pilihStatusBaris, 'Status proyek']],
+      [pilihStatusBaris, 'Status proyek', 'st-kol']],
       { id: 'pp', hp: 1, klik: detailPaket, csv: 'proyek-konstruksi', onRender: function (w) { pasangStatusBaris(w, gambar); },
-        csvKolom: [['KodeRUP', 'Kode RUP'], ['Satker', 'Satker'], ['NamaPaket', 'Nama paket'], ['Pagu', 'Pagu'], ['NilaiKontrak', 'Nilai kontrak'], ['Pemenang', 'Pemenang'], ['StatusCV', 'Status CV'], ['StatusPemkab', 'Status proyek'], ['PerkiraanRealisasi', 'Perkiraan realisasi'], ['KetPemkab', 'Keterangan']] });
+        csvKolom: [['KodeRUP', 'Kode RUP'], ['Satker', 'Satker'], ['NamaPaket', 'Nama paket'], ['Pagu', 'Pagu'], ['NilaiKontrak', 'Nilai kontrak'], ['Pemenang', 'Pemenang'], ['StatusCV', 'Status CV'], ['StatusPemkab', 'Status proyek'], ['PerkiraanRealisasi', 'Perkiraan realisasi'], ['KetPemkab', 'Keterangan'], ['DitandaiOleh', 'Diubah oleh'], ['DitandaiPada', 'Diubah pada']] });
   };
   $('#ppSat').onchange = function () { S.f.ppSat = this.value; gambar(); };
+  $('#ppOleh').onchange = function () { S.f.ppOleh = this.value; gambar(); };
   $('#ppUrut').onchange = function () { S.f.ppUrut = this.value.replace(/^Urut: /, ''); gambar(); };
   gambar();
 }
@@ -3006,7 +3124,7 @@ function pemkabCv(el) {
   var render = function () {
     var f = S.f.pcSt || 'Semua';
     tabel($('#tPc'), d.cv.filter(function (c) { return f === 'Semua' || c.Status === f; }), [['Nama', 'CV/PT', 'judul-hp'], ['NPP', 'NPP'], [function (r) { return chip(r.Status); }, 'Status'], ['JumlahPaket', 'Paket', 'num']],
-      { id: 'pc', csv: 'status-cv', csvKolom: [['Nama', 'CV/PT'], ['NPP', 'NPP'], ['Status', 'Status'], ['JumlahPaket', 'Jumlah paket']] });
+      { id: 'pc', hp: 1, csv: 'status-cv', csvKolom: [['Nama', 'CV/PT'], ['NPP', 'NPP'], ['Status', 'Status'], ['JumlahPaket', 'Jumlah paket']] });
   };
   filterChips($('#fPc'), 'pcSt', [['Semua', d.cv.length]].concat(STATUS_CV.map(function (s) { return [s, st[s] || 0]; })), render);
   render();
@@ -3039,26 +3157,63 @@ function ubahKontakCv(c) {
     });
 }
 
+/* 2.5.0 (keputusan Hafidz 8 Des): Beranda Mitra dipecah tab — Perusahaan (tabel per 10, klik → rincian) · Proyek · Terdaftar Jakon.
+   Admin yang memegang banyak CV tidak lagi mendapat kartu bertumpuk sepanjang layar. */
+var MITRA_TAB = [['cv', 'Perusahaan'], ['proyek', 'Proyek'], ['jakon', 'Terdaftar Jakon']];
+function saranCv(c) {
+  return c.Status === 'Menunggak' ? 'Ada tunggakan iuran. Bila sedang tidak ada proyek, ajukan penonaktifan agar tagihan tidak terus berjalan.' : c.Status === 'Nonaktif' ? 'Kepesertaan nonaktif. Bila mendapat proyek baru, daftarkan proyeknya agar perlindungan aktif kembali.' : c.Status === 'Terdaftar aktif' ? 'Kepesertaan tertib. Terima kasih!' : 'Data perusahaan belum ditemukan di sistem kami. Hubungi petugas KC.';
+}
+function kontakCvTeks(c) { return KONTAK_CV.filter(function (k) { return c[k[1]] || c[k[2]]; }).map(function (k) { return k[0] + ': ' + esc(c[k[1]] || '-') + (c[k[2]] ? ' · ' + esc(c[k[2]]) : ''); }); }
 function jakonBeranda(el) {
-  var d = S.d;
-  el.innerHTML = '<h2>Halo, ' + esc(d.me.nama) + '</h2>' +
-    (d.cv.length ? '' : '<div class="info kuning">Akun Anda belum terhubung ke CV/PT mana pun. Bila perusahaan belum terdaftar, ajukan <b>Pendaftaran</b>. Bila sudah terdaftar, minta petugas KC menghubungkannya.</div>') +
-    d.cv.map(function (c, i) {
-      var saran = c.Status === 'Menunggak' ? 'Ada tunggakan iuran. Bila sedang tidak ada proyek, ajukan penonaktifan agar tagihan tidak terus berjalan.' : c.Status === 'Nonaktif' ? 'Kepesertaan nonaktif. Bila mendapat proyek baru, daftarkan proyeknya agar perlindungan aktif kembali.' : c.Status === 'Terdaftar aktif' ? 'Kepesertaan tertib. Terima kasih!' : 'Data perusahaan belum ditemukan di sistem kami. Hubungi petugas KC.';
-      var kontak = KONTAK_CV.filter(function (k) { return c[k[1]] || c[k[2]]; }).map(function (k) { return k[0] + ': ' + esc(c[k[1]] || '-') + (c[k[2]] ? ' · ' + esc(c[k[2]]) : ''); });
-      return '<div class="kartu"><div class="baris"><b style="font-size:16px">' + esc(c.Nama) + '</b>' + chip(c.Status) + '</div><div class="muted">NPP ' + esc(c.NPP || '-') + (c.Status === 'Menunggak' && c.BulanTunggak ? ' · menunggak ' + esc(c.BulanTunggak) + ' bulan' : '') + '</div><p style="margin:8px 0 0">' + esc(saran) + '</p>' +
-        '<div class="baris" style="margin-top:8px;align-items:flex-start"><div class="muted" style="flex:1">' + (kontak.length ? kontak.join('<br>') : 'Kontak pelaksana, admin, dan direktur belum diisi.') + '</div><button class="btn kecil" data-kontak="' + i + '">' + (kontak.length ? 'Ubah kontak' : 'Isi kontak') + '</button></div>' +
-        '<div class="lok-kartu"><b>Lokasi kantor</b><div data-lokcv="' + i + '"></div></div></div>';
-    }).join('') +
-    '<h3>Proyek perusahaan Anda</h3><p class="muted" style="margin-top:-6px">Klik proyek untuk melihat rinciannya dan mengajukan pendaftaran proyek.</p><div id="tJp"></div>' +
-    blokMitraJakon() + // 2.3.0
-    '<div class="info">Tidak sedang ada proyek? Ajukan <b>penonaktifan</b> lewat menu Ajukan: surat dan berita acara sudah terisi otomatis. Begitu dapat proyek lagi, <b>daftarkan proyeknya</b> (NPP, penanggung jawab, SPK, SPMK) dan kepesertaan aktif kembali.</div>' +
-    (d.info.wa ? '<a class="btn wa" target="_blank" href="' + esc(waLink(d.info.wa, pesanTanyaPembina())) + '">Tanya pembina lewat WA</a>' : '');
-  $$('[data-kontak]', el).forEach(function (b) { b.onclick = function () { ubahKontakCv(d.cv[+b.dataset.kontak]); }; });
-  $$('[data-lokcv]', el).forEach(function (w) { pasangLokasi(w, 'Kantor', d.cv[+w.dataset.lokcv]); });
-  tabel($('#tJp'), d.paket, [[function (r) { return esc(r.KodeRUP || '-'); }, 'Kode RUP'], ['NamaPaket', 'Paket', 'judul-hp'], ['Satker', 'Pemilik'], [function (r) { return jt(r.NilaiKontrak || r.Pagu); }, 'Nilai', 'num'], [function (r) { return chip(statusJakonPaket(r)); }, 'Jakon']],
-    { id: 'jp', hp: 1, klik: detailProyekMitra, kosong: 'Belum ada proyek tercatat atas nama perusahaan Anda' });
-  pasangMitraJakon(el);
+  var d = S.d, nPj = pjAktif().length;
+  if (MITRA_TAB.map(function (t) { return t[0]; }).indexOf(S.f.mbTab) < 0) S.f.mbTab = 'cv';
+  var jml = { cv: d.cv.length, proyek: d.paket.length, jakon: nPj };
+  var st = hitung(d.cv, function (c) { return c.Status; });
+  el.innerHTML = '<div class="baris mb-kepala"><h2>Halo, ' + esc(d.me.nama) + '</h2><span class="sp"></span>' +
+    (d.info.wa ? '<a class="btn wa kecil" target="_blank" href="' + esc(waLink(d.info.wa, pesanTanyaPembina())) + '">Tanya pembina lewat WA</a>' : '') + '</div>' +
+    (d.cv.length ? '<div class="muted mb-ringkas">' + d.cv.length + ' perusahaan' + STATUS_CV.filter(function (x) { return st[x]; }).map(function (x) { return ' · ' + st[x] + ' ' + x.toLowerCase(); }).join('') + '</div>' : '') +
+    '<div class="seg mb-tab" role="tablist">' + MITRA_TAB.map(function (t) {
+      var on = S.f.mbTab === t[0];
+      return '<button type="button" role="tab" aria-selected="' + on + '" class="' + (on ? 'on' : '') + '" data-mb="' + t[0] + '">' + esc(t[1]) + ' <b>' + jml[t[0]] + '</b></button>';
+    }).join('') + '</div><div id="mbIsi"></div>';
+  $$('[data-mb]', el).forEach(function (b) { b.onclick = function () { S.f.mbTab = b.dataset.mb; jakonBeranda(el); }; });
+  var w = $('#mbIsi', el);
+  if (S.f.mbTab === 'proyek') {
+    w.innerHTML = '<p class="muted mb-ket">Klik proyek untuk melihat rinciannya dan mengajukan pendaftaran proyek.</p><div id="tJp"></div>';
+    return tabel($('#tJp'), d.paket, [[function (r) { return esc(r.KodeRUP || '-'); }, 'Kode RUP'], ['NamaPaket', 'Paket', 'judul-hp'], ['Satker', 'Pemilik'], [function (r) { return jt(r.NilaiKontrak || r.Pagu); }, 'Nilai', 'num'], [function (r) { return chip(statusJakonPaket(r)); }, 'Jakon']],
+      { id: 'jp', hp: 1, klik: detailProyekMitra, kosong: 'Belum ada proyek tercatat atas nama perusahaan Anda' });
+  }
+  if (S.f.mbTab === 'jakon') {
+    w.innerHTML = '<p class="muted mb-ket">Proyek perusahaan Anda yang sudah tercatat di laporan BPJS Ketenagakerjaan.</p><div id="tMitraPj"></div>';
+    return pasangMitraJakon(el);
+  }
+  if (!d.cv.length) { w.innerHTML = '<div class="info kuning">Akun Anda belum terhubung ke CV/PT mana pun. Bila perusahaan belum terdaftar, ajukan <b>Pendaftaran</b>. Bila sudah terdaftar, minta petugas KC menghubungkannya.</div>'; return; }
+  w.innerHTML = '<div class="filters" id="fMb"></div><div id="tMbCv"></div>' +
+    '<div class="info">Tidak sedang ada proyek? Ajukan <b>penonaktifan</b> lewat menu Ajukan: surat dan berita acara sudah terisi otomatis. Begitu dapat proyek lagi, <b>daftarkan proyeknya</b> (NPP, penanggung jawab, SPK, SPMK) dan kepesertaan aktif kembali.</div>';
+  var render = function () {
+    var f = S.f.mbSt || 'Semua';
+    tabel($('#tMbCv'), d.cv.filter(function (c) { return f === 'Semua' || c.Status === f; }), [
+      ['Nama', 'Perusahaan', 'judul-hp'], ['NPP', 'NPP'],
+      [function (c) { return '<span class="chip-baris">' + chip(c.Status) + (c.Status === 'Menunggak' && c.BulanTunggak ? '<span class="muted">' + esc(c.BulanTunggak) + ' bulan</span>' : '') + '</span>'; }, 'Status'],
+      [function (c) { var k = kontakCvTeks(c); return k.length ? '<span class="ringkas-kontak">' + k[0] + (k.length > 1 ? ' <span class="muted">+' + (k.length - 1) + '</span>' : '') + '</span>' : '<span class="muted">Belum diisi</span>'; }, 'Kontak'],
+      [function (c) { var l = lokasiAktif('Kantor', c.ID); return l ? chip(l.Status) : '<span class="muted">Belum direkam</span>'; }, 'Lokasi kantor']],
+      { id: 'mbCv', hp: 1, klik: function (c) { rincianCvMitra(c, render); }, kosong: 'Tidak ada perusahaan dengan status ini' });
+  };
+  filterChips($('#fMb'), 'mbSt', [['Semua', d.cv.length]].concat(STATUS_CV.filter(function (x) { return st[x]; }).map(function (x) { return [x, st[x]]; })), render);
+  render();
+}
+/** Rincian satu perusahaan untuk Mitra: saran, kontak, lokasi kantor, jalan pintas pengajuan. */
+function rincianCvMitra(c, ulang) {
+  var i = S.d.cv.indexOf(c), kontak = kontakCvTeks(c), nPaket = S.d.paket.filter(function (p) { return p.CV_ID === c.ID; }).length;
+  modal('<h3>' + esc(c.Nama) + '</h3><div class="baris">' + chip(c.Status) + '<span class="muted">NPP ' + esc(c.NPP || '-') + (c.Status === 'Menunggak' && c.BulanTunggak ? ' · menunggak ' + esc(c.BulanTunggak) + ' bulan' : '') + ' · ' + nPaket + ' paket</span></div>' +
+    '<p>' + esc(saranCv(c)) + '</p>' +
+    '<h3>Kontak perusahaan</h3><div class="baris" style="align-items:flex-start"><div class="muted" style="flex:1">' + (kontak.length ? kontak.join('<br>') : 'Kontak pelaksana, admin, dan direktur belum diisi.') + '</div><button class="btn kecil" data-kontak="' + i + '">' + (kontak.length ? 'Ubah kontak' : 'Isi kontak') + '</button></div>' +
+    '<h3>Lokasi kantor</h3><div data-lokcv="' + i + '"></div>' +
+    '<div class="aksi"><button class="btn" data-tutup>Tutup</button>' + (S.me.hak !== 'Lihat' ? '<button class="btn" id="mcNonaktif">Ajukan penonaktifan</button>' : '') + '</div>', function (bg) {
+      $('[data-kontak]', bg).onclick = function () { bg.remove(); ubahKontakCv(c); };
+      pasangLokasi($('[data-lokcv]', bg), 'Kantor', c, { setelah: ulang });
+      if ($('#mcNonaktif', bg)) $('#mcNonaktif', bg).onclick = function () { bg.remove(); S.go('ajukan'); formAjuan('Penonaktifan', { cvId: c.ID }); };
+    });
 }
 
 /** 2.0.3: pesan WA ke pembina menyebut perusahaan (nama + NPP) agar pembina langsung tahu. */
@@ -3077,8 +3232,9 @@ function detailProyekMitra(p) {
   var nilaiP = Number(p.NilaiKontrak) || Number(p.Pagu) || 0, iur = hitungIuranJakon(nilaiP, true);
   modal('<h3>' + esc(p.NamaPaket) + '</h3><div class="baris">' + chip(statusJakonPaket(p)) + '</div>' +
     '<div class="tbl-wrap" style="margin-top:8px"><table><tbody>' + [['Kode RUP', p.KodeRUP], ['Kode paket', p.KodePaket], ['Perusahaan', cv ? cv.Nama : p.Pemenang], ['Pemilik proyek / satker', p.Satker], ['Pagu', rp(p.Pagu)], ['Nilai kontrak', rp(p.NilaiKontrak)],
-      ['Jenis / metode', [p.JenisPengadaan, p.Metode].filter(Boolean).join(' / ')], ['Tahun', p.Tahun], ['Lokasi', p.Lokasi], ['Tahap', p.Tahap], ['Status pelaksanaan', p.StatusPemkab]]
-      .filter(function (x) { return x[1] !== undefined && x[1] !== null && x[1] !== '' && x[1] !== '-'; }).map(function (x) { return '<tr><th style="width:40%">' + esc(x[0]) + '</th><td>' + esc(x[1]) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+      ['Jenis / metode', [p.JenisPengadaan, p.Metode].filter(Boolean).join(' / ')], ['Tahun', p.Tahun], ['Lokasi', p.Lokasi], ['Tahap', p.Tahap]]
+      .filter(function (x) { return x[1] !== undefined && x[1] !== null && x[1] !== '' && x[1] !== '-'; }).map(function (x) { return '<tr><th style="width:40%">' + esc(x[0]) + '</th><td>' + esc(x[1]) + '</td></tr>'; }).join('') +
+      '<tr><th>Status pelaksanaan</th><td>' + chipStatus(statusPaket(p)) + '</td></tr></tbody></table></div>' +
     (nilaiP ? '<div class="kartu" style="margin-top:10px"><div class="baris"><b style="flex:1">Perkiraan iuran Jakon</b><b>' + rp(iur.total) + '</b></div><div class="muted">JKK ' + rp(iur.jkk) + ' + JKM ' + rp(iur.jkm) + ' · dari nilai ' + rp(nilaiP) + ' (dianggap termasuk PPN 11%) · <a href="#" id="mpSim">rincian / simulasi</a></div></div>' : '') +
     '<h3>Lokasi proyek</h3><div id="mpLok"></div>' +
     (p.NoJakon ? '<div class="info">Proyek ini sudah terdaftar di program Jasa Konstruksi. Terima kasih!</div>' : a ? '<div class="info">Pendaftaran proyek ini sudah diajukan (' + esc(a.ID) + ', status <b>' + esc(a.Status) + '</b>).</div>' :
@@ -3540,7 +3696,7 @@ function ownerData(el) {
     busy(btn, jalan).then(function () { out.innerHTML = hasil.join('<br>'); return muatUlang(true).then(function () { var o = $('#dHasil'); if (o) o.innerHTML = hasil.join('<br>'); }); }).catch(function () { });
   };
   pasangUnggahJakon(el); // 2.3.0 (Tahap 7)
-  tabel($('#tImp'), d.impor, [['Waktu', 'Waktu'], ['Sumber', 'Sumber'], ['File', 'Berkas'], ['Baris', 'Baris', 'num'], ['Relevan', 'Konstruksi', 'num'], ['Baru', 'Baru', 'num'], ['Diperbarui', 'Diperbarui', 'num'], ['Catatan', 'Catatan']], { id: 'imp' });
+  tabel($('#tImp'), d.impor, [['Waktu', 'Waktu'], ['Sumber', 'Sumber'], ['File', 'Berkas', 'judul-hp'], ['Baris', 'Baris', 'num'], ['Relevan', 'Konstruksi', 'num'], ['Baru', 'Baru', 'num'], ['Diperbarui', 'Diperbarui', 'num'], ['Catatan', 'Catatan']], { id: 'imp', hp: 1 });
 }
 
 /** Jangan timpa layar bila pengguna sudah mulai mengetik/memilih sesuatu. */
@@ -3945,6 +4101,205 @@ function tabPeta(el) {
   gambar();
 }
 
+/* === 57-status.js === */
+/* ----------------------------------------------------------------------
+ *  SIGAP Jakon 2.5.0 · STATUS PROYEK (keputusan Hafidz 8 Des 2026)
+ *  - Pilihan dikelompokkan (urutan B): Belum / terhenti · Pelaksanaan · Kepatuhan BPJSTK, tiap pilihan berikon berwarna.
+ *    Kotak pilihan bawaan browser tidak bisa diberi ikon → menu buatan sendiri (tampil sama di HP & komputer, bisa dengan papan ketik).
+ *  - Nama pengubah terakhir di bawah status + riwayat lengkap di rincian proyek (server 2.6.0, tab RIWAYAT_STATUS).
+ *    Terlihat petugas KC & Pengamat; Mitra (admin CV) tidak melihat nama.
+ * ---------------------------------------------------------------------- */
+var KELOMPOK_STATUS = [
+  ['Belum / terhenti', ['Belum dimulai', 'Ditunda', 'Dibatalkan']],
+  ['Pelaksanaan', ['Berjalan', 'Selesai']],
+  ['Kepatuhan BPJSTK', ['Sudah checklist', 'Pembayaran BPJSTK']]
+];
+var GAYA_STATUS = {
+  'Belum dimulai': { k: 'st-belum', w: '#78716C' },
+  'Ditunda': { k: 'st-tunda', w: '#D97706' },
+  'Dibatalkan': { k: 'st-batal', w: '#DC2626' },
+  'Berjalan': { k: 'st-jalan', w: '#2563EB' },
+  'Selesai': { k: 'st-selesai', w: '#16A34A' },
+  'Sudah checklist': { k: 'st-cek', w: '#0D9488' },
+  'Pembayaran BPJSTK': { k: 'st-bayar', w: '#0F5F59' }
+};
+/** Semua status berurutan per kelompok; status lain dari server (bila ada) ditaruh di akhir. */
+function urutanStatus() {
+  var u = [];
+  KELOMPOK_STATUS.forEach(function (g) { u = u.concat(g[1]); });
+  ((S.d && S.d.info && S.d.info.statusPemkab) || []).forEach(function (s) { if (u.indexOf(s) < 0) u.push(s); });
+  return u;
+}
+function kelompokStatus() {
+  var lain = urutanStatus().filter(function (s) { return !GAYA_STATUS[s]; });
+  return lain.length ? KELOMPOK_STATUS.concat([['Lainnya', lain]]) : KELOMPOK_STATUS;
+}
+function statusPaket(p) { return (p && p.StatusPemkab) || 'Belum dimulai'; }
+
+function ikonStatus(s, px) {
+  var g = GAYA_STATUS[s]; if (!g) return '';
+  var w = g.w, ln = ' stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  var isi = {
+    'Belum dimulai': '<circle cx="10" cy="10" r="7.7" fill="#fff" stroke="' + w + '" stroke-width="1.9"/><path d="M10 6.2v4.1l2.7 1.7" stroke="' + w + '" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    'Ditunda': '<circle cx="10" cy="10" r="8.6" fill="' + w + '"/><path d="M8 6.6v6.8M12 6.6v6.8"' + ln + '/>',
+    'Dibatalkan': '<circle cx="10" cy="10" r="8.6" fill="' + w + '"/><path d="M7.1 7.1l5.8 5.8M12.9 7.1l-5.8 5.8"' + ln + '/>',
+    'Berjalan': '<circle cx="10" cy="10" r="8.6" fill="' + w + '"/><path d="M8.3 6.5l4.9 3.5-4.9 3.5z" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>',
+    'Selesai': '<circle cx="10" cy="10" r="8.6" fill="' + w + '"/><path d="M6.2 10.3l2.6 2.6 5-5.3"' + ln + '/>',
+    'Sudah checklist': '<rect x="3.2" y="3.1" width="13.6" height="15.2" rx="2.6" fill="' + w + '"/><rect x="6.8" y="1.3" width="6.4" height="3.6" rx="1.3" fill="' + w + '" stroke="#fff" stroke-width="1.3"/><path d="M6.7 11.2l2.3 2.3 4.3-4.5"' + ln + '/>',
+    'Pembayaran BPJSTK': '<rect x="1.6" y="1.6" width="16.8" height="16.8" rx="4" fill="' + w + '"/><rect x="4.6" y="6.4" width="10.8" height="7.2" rx="1.3" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="10" cy="10" r="1.8" fill="#fff"/>'
+  }[s];
+  return '<svg class="st-ikon" viewBox="0 0 20 20" width="' + (px || 16) + '" height="' + (px || 16) + '" aria-hidden="true" focusable="false">' + isi + '</svg>';
+}
+/** Label status berikon & berwarna (tabel, rincian, Mitra). */
+function chipStatus(s) {
+  s = s || 'Belum dimulai';
+  var g = GAYA_STATUS[s];
+  return g ? '<span class="chip st ' + g.k + '">' + ikonStatus(s, 14) + esc(s) + '</span>' : chip(s);
+}
+
+/* ---------------- nama pengubah ---------------- */
+/** DitandaiOleh = "Nama (Peran)" (server 2.6.0) atau bentuk lama "Nama (PEMKAB)". */
+function pengubah(p) {
+  var t = String((p && p.DitandaiOleh) || '').trim(); if (!t) return null;
+  var m = t.match(/^(.*?)\s*\(([^()]*)\)\s*$/), nama = (m ? m[1] : t).replace(/^U:/, ''), peran = m ? m[2] : '';
+  peran = { OWNER: 'Petugas KC', PEMKAB: 'Pengamat', JAKON: 'Mitra' }[peran] || peran;
+  return { nama: nama || 'Tanpa nama', peran: peran };
+}
+var BLN_PENDEK = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+/** "2026-12-08 14:20" → "8 Des 14.20" (tahun ditulis bila bukan tahun ini). */
+function tglJam(t) {
+  var m = String(t || '').match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/); if (!m) return String(t || '');
+  return +m[3] + ' ' + BLN_PENDEK[+m[2] - 1] + (+m[1] !== new Date().getFullYear() ? ' ' + m[1] : '') + (m[4] ? ' ' + m[4] + '.' + m[5] : '');
+}
+/** Baris kecil di bawah status: "Budi – Dinas PUPR · 8 Des 14.20". Mitra tidak menerima nama dari server. */
+function barisPengubah(p) {
+  var o = pengubah(p); if (!o) return '';
+  return '<div class="st-oleh" title="Diubah terakhir oleh ' + esc(o.nama + (o.peran ? ' (' + o.peran + ')' : '') + (p.DitandaiPada ? ', ' + p.DitandaiPada : '')) + '">' +
+    '<span class="st-oleh-nama">' + esc(o.nama) + '</span>' + (p.DitandaiPada ? ' · ' + esc(tglJam(p.DitandaiPada)) : '') + '</div>';
+}
+/** Pilihan saringan "Diubah oleh" (nama unik, urut abjad). */
+function daftarPengubah(paket) {
+  var ada = {};
+  paket.forEach(function (p) { var o = pengubah(p); if (o) ada[o.nama] = true; });
+  return Object.keys(ada).sort(function (a, b) { return a.localeCompare(b); });
+}
+var OLEH_SEMUA = 'Semua pengubah', OLEH_BELUM = 'Belum pernah diubah';
+function cocokPengubah(p, f) {
+  if (!f || f === OLEH_SEMUA) return true;
+  var o = pengubah(p);
+  return f === OLEH_BELUM ? !o : !!o && o.nama === f;
+}
+function pilihPengubah(id, paket, nilai) {
+  var nama = daftarPengubah(paket);
+  if (nilai && nilai !== OLEH_SEMUA && nilai !== OLEH_BELUM && nama.indexOf(nilai) < 0) nama.push(nilai);
+  return '<label class="oleh-pilih"><span class="muted">Diubah oleh</span><select id="' + id + '" aria-label="Diubah oleh">' + [OLEH_SEMUA].concat(nama, [OLEH_BELUM]).map(function (n) {
+    return '<option' + ((nilai || OLEH_SEMUA) === n ? ' selected' : '') + '>' + esc(n) + '</option>';
+  }).join('') + '</select></label>';
+}
+
+/* ---------------- tombol saring status (berikon, berkelompok) ---------------- */
+/** el: wadah; id: kunci S.f; dasar: paket yang dihitung; semua: label "Semua"/"Semua status". */
+function saringStatus(el, id, dasar, semua, onChange) {
+  var n = hitung(dasar, statusPaket), cur = S.f[id] || semua;
+  var tombol = function (v, isi) { return '<button class="' + (v === cur ? 'on' : '') + '" data-v="' + esc(v) + '">' + isi + '</button>'; };
+  el.classList.add('filters', 'st-saring');
+  el.innerHTML = tombol(semua, esc(semua) + ' (' + dasar.length + ')') + kelompokStatus().map(function (g) {
+    return '<span class="st-pisah" aria-hidden="true"></span>' + g[1].map(function (s) { return tombol(s, ikonStatus(s, 14) + esc(s) + ' (' + (n[s] || 0) + ')'); }).join('');
+  }).join('');
+  $$('button', el).forEach(function (b) { b.onclick = function () { S.f[id] = b.dataset.v; saringStatus(el, id, dasar, semua, onChange); onChange(b.dataset.v); }; });
+}
+
+/* ---------------- menu pilihan status ---------------- */
+/** Tombol pembuka menu. opt.id → data-st (baris tabel), opt.untuk → id input tersembunyi (jendela rincian). */
+function kotakStatus(nilai, opt) {
+  opt = opt || {};
+  var g = GAYA_STATUS[nilai] || {};
+  return '<button type="button" class="st-tombol ' + (g.k || '') + '" data-stbtn data-nilai="' + esc(nilai) + '"' + (opt.id ? ' data-st="' + esc(opt.id) + '"' : '') + (opt.untuk ? ' data-untuk="' + esc(opt.untuk) + '"' : '') +
+    ' aria-haspopup="listbox" aria-expanded="false" aria-label="Status proyek: ' + esc(nilai) + '">' + isiTombolStatus(nilai) + '</button>';
+}
+function isiTombolStatus(s) { return ikonStatus(s, 16) + '<span class="st-teks">' + esc(s) + '</span><svg class="st-caret" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
+function setTombolStatus(btn, s) {
+  Object.keys(GAYA_STATUS).forEach(function (k) { btn.classList.remove(GAYA_STATUS[k].k); });
+  if (GAYA_STATUS[s]) btn.classList.add(GAYA_STATUS[s].k);
+  btn.dataset.nilai = s; btn.setAttribute('aria-label', 'Status proyek: ' + s); btn.innerHTML = isiTombolStatus(s);
+}
+function tutupMenuStatus(kembali) {
+  var m = document.getElementById('stMenu'); if (!m) return;
+  var btn = m._btn; m.remove();
+  document.removeEventListener('pointerdown', m._luar, true); window.removeEventListener('scroll', m._gulir, true); window.removeEventListener('resize', m._gulir);
+  if (btn) { btn.setAttribute('aria-expanded', 'false'); if (kembali) btn.focus(); }
+}
+/** Buka daftar pilihan di dekat tombol (di atas bila ruang bawah tidak cukup). onPilih(v) dipanggil bila memilih status lain. */
+function bukaMenuStatus(btn, onPilih) {
+  var sudah = document.getElementById('stMenu'); if (sudah && sudah._btn === btn) return tutupMenuStatus(true);
+  tutupMenuStatus();
+  var cur = btn.dataset.nilai, m = document.createElement('div');
+  m.id = 'stMenu'; m.className = 'st-menu'; m.setAttribute('role', 'listbox'); m.setAttribute('aria-label', 'Pilih status proyek');
+  m.innerHTML = kelompokStatus().map(function (g) {
+    return '<div class="st-grup" role="presentation">' + esc(g[0]) + '</div>' + g[1].map(function (s) {
+      var on = s === cur;
+      return '<button type="button" role="option" aria-selected="' + on + '" class="st-opsi' + (on ? ' on' : '') + '" data-v="' + esc(s) + '">' + ikonStatus(s, 18) + '<span>' + esc(s) + '</span>' + (on ? '<b class="st-centang" aria-hidden="true">✓</b>' : '') + '</button>';
+    }).join('');
+  }).join('');
+  document.body.appendChild(m);
+  m._btn = btn; btn.setAttribute('aria-expanded', 'true');
+  // posisi: menempel di bawah tombol (di atas bila ruang bawah kurang), tetap di dalam layar; ikut bergeser bila halaman digulir
+  m.style.top = '0px'; m.style.left = '0px';
+  var tinggi = m.scrollHeight;
+  var tempatkan = function () {
+    var r = btn.getBoundingClientRect(), lebar = Math.min(Math.max(r.width, 240), innerWidth - 16), ruangBawah = innerHeight - r.bottom - 12, ruangAtas = r.top - 12;
+    var bawah = ruangBawah >= tinggi || ruangBawah >= ruangAtas, muat = Math.min(tinggi, Math.max(160, bawah ? ruangBawah : ruangAtas));
+    m.style.width = lebar + 'px'; m.style.maxHeight = muat + 'px';
+    m.style.left = Math.max(8, Math.min(r.left, innerWidth - lebar - 8)) + 'px';
+    m.style.top = Math.max(8, bawah ? r.bottom + 4 : r.top - 4 - muat) + 'px';
+  };
+  tempatkan();
+  var opsi = $$('.st-opsi', m);
+  opsi.forEach(function (o, i) {
+    o.onclick = function (e) { e.stopPropagation(); var v = o.dataset.v; tutupMenuStatus(true); if (v !== cur) onPilih(v); };
+    o.onkeydown = function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); opsi[(i + (e.key === 'ArrowDown' ? 1 : opsi.length - 1)) % opsi.length].focus(); }
+      else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); opsi[e.key === 'Home' ? 0 : opsi.length - 1].focus(); }
+      else if (e.key === 'Escape') { e.preventDefault(); tutupMenuStatus(true); }
+      else if (e.key === 'Tab') tutupMenuStatus();
+    };
+  });
+  m.onclick = function (e) { e.stopPropagation(); };
+  m._luar = function (e) { if (!m.contains(e.target) && e.target !== btn && !btn.contains(e.target)) tutupMenuStatus(); };
+  m._gulir = function (e) {
+    if (e && e.target && e.target.nodeType === 1 && m.contains(e.target)) return; // gulir di dalam menu
+    var r = btn.getBoundingClientRect();
+    if (!btn.isConnected || r.bottom < 0 || r.top > innerHeight) return tutupMenuStatus(); // tombol sudah tidak terlihat
+    tempatkan();
+  };
+  document.addEventListener('pointerdown', m._luar, true); window.addEventListener('scroll', m._gulir, true); window.addEventListener('resize', m._gulir);
+  (m.querySelector('.st-opsi.on') || opsi[0]).focus();
+}
+/** Tombol status dibuka dengan papan ketik juga (panah bawah). */
+function pasangKotakStatus(btn, onPilih) {
+  btn.onclick = function (e) { e.stopPropagation(); if (!btn.disabled) bukaMenuStatus(btn, onPilih); };
+  btn.onkeydown = function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); bukaMenuStatus(btn, onPilih); } };
+}
+
+/* ---------------- riwayat di rincian proyek ---------------- */
+function pasangRiwayatStatus(w, p) {
+  if (!w) return;
+  var akhir = pengubah(p);
+  var cadangan = akhir ? '<div class="muted">Terakhir diubah ' + esc(akhir.nama) + (akhir.peran ? ' (' + esc(akhir.peran) + ')' : '') + (p.DitandaiPada ? ' · ' + esc(tglJam(p.DitandaiPada)) : '') + '.</div>' : '';
+  w.innerHTML = '<div class="muted">Memuat riwayat…</div>';
+  call('riwayatStatus', { id: p.ID }).then(function (r) {
+    var d = (r && r.riwayat) || [];
+    if (!d.length) { w.innerHTML = cadangan || '<div class="muted">Status belum pernah diubah.</div>'; return; }
+    w.innerHTML = '<ol class="riwayat">' + d.map(function (x) {
+      return '<li><div class="rw-st">' + (x.lama && x.lama !== x.baru ? chipStatus(x.lama) + '<span class="rw-panah" aria-label="menjadi">→</span>' : '') + chipStatus(x.baru) + '</div>' +
+        '<div class="rw-oleh"><b>' + esc(x.nama || 'Tanpa nama') + '</b>' + (x.peran ? ' · ' + esc(x.peran) : '') + ' · ' + esc(tglJam(x.waktu)) + '</div>' +
+        (x.perkiraan ? '<div class="muted">Perkiraan realisasi ' + esc(bln(x.perkiraan)) + '</div>' : '') + (x.ket ? '<div class="muted">' + esc(x.ket) + '</div>' : '') + '</li>';
+    }).join('') + '</ol>' + (r.jumlah > d.length ? '<div class="muted">' + d.length + ' perubahan terbaru dari ' + r.jumlah + '.</div>' : '');
+  }, function () {
+    w.innerHTML = cadangan + '<div class="muted">Riwayat lengkap belum bisa dimuat (perlu sinyal' + (S.d && S.d.info && S.d.info.versi && S.d.info.versi < '2.6' ? ' dan server 2.6.0' : '') + ').</div>';
+  });
+}
+
 /* === 60-proyek.js === */
 /* ============================================================
    SIGAP Jakon 2.3.0 (LENSA Suite Tahap 7, keputusan Hafidz 24 Nov 2026):
@@ -4024,7 +4379,7 @@ function kartuTotalTunggakan(rows, urut) {
     '<div><div class="l">Denda (perkiraan + periode lalu)</div><div class="n">' + rp(td + tl) + '</div>' + (tl ? '<div class="muted">termasuk denda periode lalu ' + rp(tl) + '</div>' : '') + '</div>' +
     '<div><div class="l">Dikurangi sisa IBR</div><div class="n">' + (tb ? '− ' + rp(tb) : '-') + '</div></div>' +
     '<div><div class="l">Total tagihan</div><div class="n merah">' + rp(tt) + '</div></div></div>' +
-    '<div class="baris" style="margin-top:8px"><span class="muted" style="flex:1">Iuran = (bulan tunggakan + bulan berjalan) × iuran terakhir (data KC), sama dengan rincian LENSA. Denda 2% × umur keterlambatan per bulan, maks. 12 bulan; iuran bulan lalu jatuh tempo tgl 15, berdenda mulai tgl 16. Ditambah denda periode lalu, dikurangi sisa iuran belum rinci (IBR) dari ITW/ITB — rumus sama dengan rincian LENSA PK.</span>' +
+    '<div class="baris" style="margin-top:8px"><span class="muted">Iuran = (bulan tunggakan + bulan berjalan) × iuran terakhir (data KC), sama dengan rincian LENSA. Denda 2% × umur keterlambatan per bulan, maks. 12 bulan; iuran bulan lalu jatuh tempo tgl 15, berdenda mulai tgl 16. Ditambah denda periode lalu, dikurangi sisa iuran belum rinci (IBR) dari ITW/ITB — rumus sama dengan rincian LENSA PK.</span>' +
     '<label class="muted">Urutkan <select id="cvUrut" style="width:auto"><option value="paket"' + (urut !== 'tunggakan' ? ' selected' : '') + '>Paket terbanyak</option><option value="tunggakan"' + (urut === 'tunggakan' ? ' selected' : '') + '>Total tagihan terbesar</option></select></label></div></div>';
 }
 function kodeIuranCv(c) { return /^\d{8}$/.test(String(c.NPP || '')) ? '4' + c.NPP + '000' : ''; }
@@ -4074,9 +4429,13 @@ function kartuUnggahJakon() {
   return '<div class="kartu" id="kJakon"><b>Laporan Proyek Jakon Aktif</b><p class="muted">Unduh dari sistem laporan "Proyek Jakon Aktif" (semua pembina), lalu unggah di sini (.xls, .xlsx, atau .csv). ' +
     'Laporan semua pembina menggantikan seluruh daftar; laporan satu pembina hanya menggantikan proyek pembina itu. Salinannya diambil LENSA PK ke Gudang Laporan KC otomatis tiap jam (kolom Gudang: Menunggu → Tersimpan; bisa dipercepat dari Pusat Kendali LENSA › Ambil sekarang dari SIGAP).</p>' +
     '<div class="baris"><input type="file" id="jFile" accept=".xls,.xlsx,.csv,.html,.htm" style="flex:1"><button class="btn utama" id="jUnggah">Unggah laporan</button></div><div id="jHasil" class="muted" style="margin-top:8px"></div>' +
-    (lap.length ? '<div class="tbl-wrap" style="margin-top:10px"><table><thead><tr><th>Diunggah</th><th>Berkas</th><th>Data per</th><th>Pembina</th><th class="num">Proyek</th><th>Hasil</th><th>Gudang</th></tr></thead><tbody>' +
-      lap.map(function (x) { return '<tr><td>' + esc(x.waktu) + '<br><span class="muted">' + esc(x.asal) + '</span></td><td>' + esc(x.file) + '</td><td>' + esc(tglPendek(x.tanggal)) + '</td><td>' + esc(x.pembina === 'SEMUA' ? 'Semua' : x.pembina) + '</td><td class="num">' + x.baris + '</td><td class="muted">' + esc(x.hasil) + '</td><td>' + chip(/^Tersimpan/.test(x.gudang) ? 'Tersimpan' : x.gudang) + (/^Tersimpan G/.test(x.gudang) ? '<br><span class="muted">' + esc(x.gudang.replace(/^Tersimpan\s*/, '')) + '</span>' : x.gudang === 'Menunggu' ? '<br><span class="muted">diambil LENSA ±1 jam</span>' : '') + '</td></tr>'; }).join('') +
-      '</tbody></table></div>' : '') + '</div>';
+    // 2.5.1: riwayat unggahan tampil sebagai kartu di HP (tidak perlu digeser ke samping)
+    (lap.length ? '<div class="tbl-wrap hp-kartu" style="margin-top:10px"><div class="tbl-gulir"><table><thead><tr><th>Diunggah</th><th>Berkas</th><th>Data per</th><th>Pembina</th><th class="num">Proyek</th><th>Hasil</th><th>Gudang</th></tr></thead><tbody>' +
+      lap.map(function (x) {
+        return '<tr><td data-l="Diunggah"><div>' + esc(x.waktu) + '<div class="muted">' + esc(x.asal) + '</div></div></td><td class="judul-hp" data-l="Berkas">' + esc(x.file) + '</td><td data-l="Data per">' + esc(tglPendek(x.tanggal)) + '</td><td data-l="Pembina">' + esc(x.pembina === 'SEMUA' ? 'Semua' : x.pembina) + '</td><td class="num" data-l="Proyek">' + x.baris + '</td><td class="muted teks-panjang" data-l="Hasil">' + esc(x.hasil) + '</td>' +
+          '<td data-l="Gudang"><div>' + chip(/^Tersimpan/.test(x.gudang) ? 'Tersimpan' : x.gudang) + (/^Tersimpan G/.test(x.gudang) ? '<div class="muted">' + esc(x.gudang.replace(/^Tersimpan\s*/, '')) + '</div>' : x.gudang === 'Menunggu' ? '<div class="muted">diambil LENSA ±1 jam</div>' : '') + '</div></td></tr>';
+      }).join('') +
+      '</tbody></table></div></div>' : '') + '</div>';
 }
 function pasangUnggahJakon(el) {
   var b = $('#jUnggah', el); if (!b) return;
@@ -4143,7 +4502,7 @@ function ringPenertiban(el) {
   var render = function () {
     var f = S.f.prio2 || PRIORITAS[0][0];
     if (f === 'Paket Pemkab belum Jakon') {
-      return tabel(w, paketBelumJakon(), [['NamaPaket', 'Paket', 'judul-hp'], ['Pemenang', 'Pemenang', 'teks-panjang'], [function (r) { return chip(r.StatusCV); }, 'Status CV'], [function (r) { return jt(r.NilaiKontrak || r.Pagu); }, 'Nilai', 'num'], [function (r) { return chip(r.StatusPemkab || 'Belum dimulai'); }, 'Status proyek'],
+      return tabel(w, paketBelumJakon(), [['NamaPaket', 'Paket', 'judul-hp'], ['Pemenang', 'Pemenang', 'teks-panjang'], [function (r) { return chip(r.StatusCV); }, 'Status CV'], [function (r) { return jt(r.NilaiKontrak || r.Pagu); }, 'Nilai', 'num'], [function (r) { return chipStatus(statusPaket(r)); }, 'Status proyek'],
         [function (r) { return r.KontakCV ? '<a class="btn wa kecil" target="_blank" href="' + esc(waLink(r.KontakCV, pesanTagih(r))) + '" onclick="event.stopPropagation()">WA</a>' : ''; }, '']],
         { id: 'prioPk', hp: 1, klik: detailPaket, csv: 'paket-belum-jakon', kosong: 'Semua paket berpemenang sudah tercatat Jakon.' });
     }
@@ -4494,15 +4853,10 @@ function daftarPanas(nama, s, basis, pengamat, ukur) {
 }
 
 /* ---------- Mitra: proyek Jakon perusahaannya ---------- */
-function blokMitraJakon() {
-  var a = pjAktif();
-  if (!a.length) return '';
-  return '<h3>Proyek terdaftar Jakon (laporan BPJS Ketenagakerjaan)</h3><div id="tMitraPj"></div>';
-}
 function pasangMitraJakon(el) {
   var w = $('#tMitraPj', el); if (!w) return;
   tabel(w, pjAktif(), [['NamaProyek', 'Proyek', 'judul-hp'], ['NamaBU', 'Perusahaan'], [function (r) { return esc(tglPendek(r.TglAwal)) + ' – ' + esc(tglPendek(r.TglAkhir)); }, 'Masa proyek'], ['TK', 'Tenaga kerja', 'num'],
-    [function (r) { return rp(r.NilaiIuran || r.IuranTerakhir); }, 'Iuran', 'num']], { id: 'mitraPj', hp: 1, kosong: 'Belum ada proyek' });
+    [function (r) { return rp(r.NilaiIuran || r.IuranTerakhir); }, 'Iuran', 'num']], { id: 'mitraPj', hp: 1, kosong: 'Belum ada proyek perusahaan Anda di laporan Proyek Jakon Aktif' });
 }
 
 /* === 65-umum.js === */
