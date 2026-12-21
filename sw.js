@@ -1,27 +1,17 @@
-/* SIGAP Jakon 2.0 — service worker.
-   Simpanan hanya berawalan "sigap-jakon-" (plus "sigap-v1" milik versi 1): simpanan aplikasi lain di alamat yang sama
-   (LENSA PK, Monitor SPPG, MyTagihan Desa) tidak pernah disentuh. Data (POST ke server) TIDAK pernah disimpan di sini. */
-var SIMPANAN = 'sigap-jakon-v2.6.1';
-var KERANGKA = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png', './config.js'];
-
-self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(SIMPANAN).then(function (c) {
-    return Promise.all(KERANGKA.map(function (u) { return c.add(u).catch(function () { }); }));
-  }).then(function () { return self.skipWaiting(); }));
+// LENSA PK 2.0 — service worker: aplikasi tetap bisa dibuka tanpa sinyal.
+// Halaman diambil dari jaringan dulu (agar versi baru langsung terpakai), cadangan dari simpanan bila offline.
+// Tidak pernah menyimpan permintaan ke server sinkron (Google) — data hanya di IndexedDB perangkat.
+const SIMPANAN = 'lensa-pk-v45';
+const BERKAS = ['./', './index.html', './hp.html', './manifest.webmanifest', './ikon-32.png', './ikon-192.png', './ikon-512.png'];
+self.addEventListener('install', e => { e.waitUntil(caches.open(SIMPANAN).then(c => c.addAll(BERKAS))); self.skipWaiting(); });
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.indexOf('lensa-pk-') === 0 && k !== SIMPANAN).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
-self.addEventListener('activate', function (e) {
-  e.waitUntil(caches.keys().then(function (ks) {
-    return Promise.all(ks.filter(function (k) { return (k.indexOf('sigap-jakon-') === 0 && k !== SIMPANAN) || k === 'sigap-v1'; }).map(function (k) { return caches.delete(k); }));
-  }).then(function () { return self.clients.claim(); }));
-});
-self.addEventListener('fetch', function (e) {
-  var req = e.request;
-  if (req.method !== 'GET') return;                    // panggilan server lewat POST → langsung ke jaringan
-  var url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;      // font, Apps Script → biarkan
-  // jaringan dulu (versi baru langsung terpakai), simpanan bila offline
-  e.respondWith(fetch(req).then(function (r) {
-    if (r && r.ok) { var salin = r.clone(); caches.open(SIMPANAN).then(function (c) { c.put(req, salin); }); }
+self.addEventListener('fetch', e => {
+  const u = new URL(e.request.url);
+  if (e.request.method !== 'GET' || u.origin !== self.location.origin) return;
+  e.respondWith(fetch(e.request).then(r => {
+    if (r.ok) { const salin = r.clone(); caches.open(SIMPANAN).then(c => c.put(e.request, salin)); }
     return r;
-  }).catch(function () { return caches.match(req).then(function (x) { return x || caches.match('./index.html'); }); }));
+  }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match('./index.html'))));
 });
