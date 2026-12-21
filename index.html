@@ -258,12 +258,64 @@ tbody tr:last-child td{border-bottom:0}
 .hp-kartu td.teks-panjang,.hp-kartu td.judul-hp{min-width:0}.hp-kartu td.judul-hp{overflow-wrap:anywhere}.hp-kartu td[data-kosong]{display:none}
 .hp-kartu td input,.hp-kartu td select{max-width:62%}}
 .padat th,.padat td{padding-left:6px;padding-right:6px}.padat th:first-child,.padat td:first-child{padding-left:10px}.padat th:last-child,.padat td:last-child{padding-right:10px}
+/* 2.6.0: antrean status — pil di pojok kanan bawah & tanda di baris */
+.antre-pil{position:fixed;right:16px;bottom:18px;z-index:55;display:flex;align-items:center;gap:10px;max-width:min(560px,calc(100vw - 24px));background:#1C1917;color:#fff;border-radius:12px;padding:8px 8px 8px 14px;font-size:13.5px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.antre-pil .btn{background:#fff;color:var(--teks);border-color:#fff;flex:none}.antre-pil.galat{background:#7C2D12}
+.spin.gelap{width:13px;height:13px;border-width:2px;vertical-align:-2px}
+.st-antre{color:#B45309;font-weight:600}
+@media(max-width:720px){.antre-pil{left:12px;right:12px;bottom:66px;font-size:12.5px}}
+body:has(#antrePil) .toast{bottom:84px}@media(max-width:720px){body:has(#antrePil) .toast{bottom:136px}}
+
+/* 2.6.1: pintu masuk (kode undangan, PIN) di atas latar bermotif kawung */
+.login-batik{position:fixed;inset:0;overflow:auto;z-index:40;display:flex;flex-direction:column;justify-content:center;padding:22px 0}
+.login-batik .login{margin:0 auto;width:100%}
+.login-batik .login>p.muted{color:#FBE3D2}
+.login-batik .login .kartu{box-shadow:0 12px 32px rgba(0,0,0,.28)}
 </style>
 </head>
 <body>
 <div id="app"><div class="loading">Memuat…</div></div>
 
 <script>
+/* === kit:batik === */
+/* ----------------------------------------------------------------------
+ *  KitBatik (Des 2026, tampilan Nusantara Modern) — latar pintu masuk (layar PIN & gerbang kode undangan)
+ *  keempat aplikasi: warna dasar aplikasi + kisi kawung + tumpal di tepi atas & bawah.
+ *  Di tengah (di belakang kartu) motif memudar agar kartu tetap tenang dan mudah dibaca.
+ *  Kembalian berupa deklarasi CSS untuk atribut style / cssText (tanpa tanda kutip, aman di dalam style="…").
+ *  Motif = pola kawung umum (bukan logo / ornamen BPJS Ketenagakerjaan), sama dengan pita kepala LENSA.
+ * ---------------------------------------------------------------------- */
+var KitBatik = (function () {
+  'use strict';
+  var KAWUNG = '<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="{W}" stroke-width=".9" stroke-opacity=".55">' +
+    '<path d="M22 0 44 22 22 44 0 22Z"/><ellipse cx="22" cy="15.5" rx="3.2" ry="5.6"/><ellipse cx="22" cy="28.5" rx="3.2" ry="5.6"/>' +
+    '<ellipse cx="15.5" cy="22" rx="5.6" ry="3.2"/><ellipse cx="28.5" cy="22" rx="5.6" ry="3.2"/>' +
+    '<circle cx="22" cy="22" r="1.5" fill="{W}" fill-opacity=".55" stroke="none"/>' +
+    '<circle cx="0" cy="0" r="4"/><circle cx="44" cy="0" r="4"/><circle cx="0" cy="44" r="4"/><circle cx="44" cy="44" r="4"/>' +
+    '<g fill="{W}" fill-opacity=".55" stroke="none"><circle cx="11" cy="11" r=".9"/><circle cx="33" cy="11" r=".9"/><circle cx="11" cy="33" r=".9"/><circle cx="33" cy="33" r=".9"/></g></svg>';
+  // tumpal (deret segitiga) — bawah: menghadap ke atas; atas: menghadap ke bawah
+  var TUMPAL_BAWAH = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="{W}" stroke-width=".9">' +
+    '<path d="M0 12 9 2l9 10" stroke-opacity=".75"/><path d="M5 12l4-4.5 4 4.5" stroke-opacity=".5"/></svg>';
+  var TUMPAL_ATAS = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="{W}" stroke-width=".9">' +
+    '<path d="M0 0 9 10l9-10" stroke-opacity=".75"/><path d="M5 0l4 4.5 4-4.5" stroke-opacity=".5"/></svg>';
+  function uri(svg, w) {
+    return 'url(data:image/svg+xml,' + encodeURIComponent(svg.replace(/\{W\}/g, w)).replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29') + ')';
+  }
+  function rgba(hex, a) {
+    var h = String(hex).replace('#', ''); if (h.length === 3) h = h.replace(/(.)/g, '$1$1');
+    return 'rgba(' + parseInt(h.slice(0, 2), 16) + ',' + parseInt(h.slice(2, 4), 16) + ',' + parseInt(h.slice(4, 6), 16) + ',' + a + ')';
+  }
+  /** dasar = warna gelap aplikasi (mis. '#0A4347'), emas = warna motif (mis. '#E2B65A'). */
+  function latar(dasar, emas) {
+    return 'background-color:' + dasar + ';background-image:' +
+      uri(TUMPAL_ATAS, emas) + ',' + uri(TUMPAL_BAWAH, emas) + ',' +
+      'radial-gradient(ellipse 60% 52% at 50% 50%,' + dasar + ' 0,' + dasar + ' 38%,' + rgba(dasar, 0.55) + ' 70%,' + rgba(dasar, 0) + ' 100%),' +
+      uri(KAWUNG, emas) + ';background-repeat:repeat-x,repeat-x,no-repeat,repeat;' +
+      'background-position:0 0,0 100%,center,center;background-size:18px 12px,18px 12px,100% 100%,44px 44px';
+  }
+  return { latar: latar };
+})();
+
 /* === kit:sandi === */
 /* =====================================================================
  *  KitSandi — PIN perangkat bersama LENSA Suite (Tahap 3).
@@ -2187,12 +2239,12 @@ var KitPeta = {
  *  Yang disimpan: sambungan perangkat (alamat, idp, token), data awal terakhir (NIK sudah disamarkan server),
  *  galat yang belum terkirim. NIK utuh dan foto KTP TIDAK PERNAH disimpan di perangkat.
  * ---------------------------------------------------------------------- */
-var VERSI_APP = '2.5.1'; // 2.5.1 (8 Des 2026): audit tabel — CV/PT muat di layar 1366 px, 8 tabel jadi kartu di HP, tanda saring Pengajuan, menu "Lainnya" di HP petugas · 2.5.0 (8 Des 2026): Beranda Mitra bertab + tabel perusahaan per 10; pilihan baris 10/20/50/100; status proyek berikon & berkelompok (menu sendiri); nama pengubah + riwayat status (server 2.6.0) · 2.4.5 (30 Nov 2026): tunggakan CV memakai rumus denda bersama kit/denda.js (bulan lalu berdenda mulai tgl 16) + masa berlaku di WA rincian · 2.4.4: Ringkasan bermenu samping, kontak banyak CV ringkas + rincian, heat maps bercahaya · 2.4.3: tabel per halaman (10/25/50/100), kolom lebih lebar & rapi · 2.4.2: penonaktifan umum — petunjuk NPP, alamat wajib, petunjuk nama pimpinan, jarak tombol · 2.4.1: galat "Script error." tanpa rincian (dari luar aplikasi) tidak dicatat; waktu galat memakai jam setempat · 2.4.0: tampilan umum #penonaktifan (tanpa kode akses), penonaktifan disederhanakan, rekonsiliasi paket SIRUP ⇄ Proyek Jakon · 2.3.5: rincian tagihan CV s.d. bulan berjalan (sama dengan LENSA) · 2.3.4: kolom Gudang laporan Proyek Jakon — Menunggu (diambil LENSA ±1 jam) / Tersimpan G… · 2.3.3: istilah Peta → Maps, Peta panas → Heat maps · 2.3.2: denda periode lalu + sisa IBR → total tagihan CV · 2.3.1: total tunggakan (iuran + denda) di CV/PT · 2.3.0 (Tahap 7): Proyek Jakon Aktif + peta panas · 2.2.0 (LENSA Suite 5D): menu nyala/mati per peran dari Pusat Kendali LENSA
+var VERSI_APP = '2.6.1'; // 2.6.1 (21 Des 2026): layar masuk & PIN berlatar motif kawung + tumpal dalam warna SIGAP (kit/batik.js) · 2.6.0 (8 Des 2026): status proyek di tabel langsung tampil, dikirim ke Sheet di belakang (antrean perangkat, ±5 detik, sekaligus; server 2.7.0 tandaiBanyak) · 2.5.1 (8 Des 2026): audit tabel — CV/PT muat di layar 1366 px, 8 tabel jadi kartu di HP, tanda saring Pengajuan, menu "Lainnya" di HP petugas · 2.5.0 (8 Des 2026): Beranda Mitra bertab + tabel perusahaan per 10; pilihan baris 10/20/50/100; status proyek berikon & berkelompok (menu sendiri); nama pengubah + riwayat status (server 2.6.0) · 2.4.5 (30 Nov 2026): tunggakan CV memakai rumus denda bersama kit/denda.js (bulan lalu berdenda mulai tgl 16) + masa berlaku di WA rincian · 2.4.4: Ringkasan bermenu samping, kontak banyak CV ringkas + rincian, heat maps bercahaya · 2.4.3: tabel per halaman (10/25/50/100), kolom lebih lebar & rapi · 2.4.2: penonaktifan umum — petunjuk NPP, alamat wajib, petunjuk nama pimpinan, jarak tombol · 2.4.1: galat "Script error." tanpa rincian (dari luar aplikasi) tidak dicatat; waktu galat memakai jam setempat · 2.4.0: tampilan umum #penonaktifan (tanpa kode akses), penonaktifan disederhanakan, rekonsiliasi paket SIRUP ⇄ Proyek Jakon · 2.3.5: rincian tagihan CV s.d. bulan berjalan (sama dengan LENSA) · 2.3.4: kolom Gudang laporan Proyek Jakon — Menunggu (diambil LENSA ±1 jam) / Tersimpan G… · 2.3.3: istilah Peta → Maps, Peta panas → Heat maps · 2.3.2: denda periode lalu + sisa IBR → total tagihan CV · 2.3.1: total tunggakan (iuran + denda) di CV/PT · 2.3.0 (Tahap 7): Proyek Jakon Aktif + peta panas · 2.2.0 (LENSA Suite 5D): menu nyala/mati per peran dari Pusat Kendali LENSA
 var NAMA_DB = 'sigap_jakon', KUNCI_DB = 'state';
 var HARI_KUNCI = 7; // seperti aplikasi LENSA Suite lain: 7 hari tidak tersambung → data tersimpan tidak ditampilkan
 
 function dbKosong() {
-  return { versi: VERSI_APP, sinkron: { url: '', idp: '', token: '', idKlien: '', akses: null, terakhirOk: 0 }, awal: null, awalT: 0, galatAntre: [] };
+  return { versi: VERSI_APP, sinkron: { url: '', idp: '', token: '', idKlien: '', akses: null, terakhirOk: 0 }, awal: null, awalT: 0, galatAntre: [], antreStatus: [] }; // 2.6.0: antreStatus = status proyek belum terkirim
 }
 var DB = dbKosong();
 var SIMPAN = { jenis: 'memori', kunci: null, garam: null, rekTerkunci: null, tertunda: null, antre: Promise.resolve() };
@@ -2393,9 +2445,13 @@ function tanyaHapusAkses() {
   modal('<h3>Hapus akses dari perangkat ini?</h3><p>Ini <b>bukan</b> sekadar keluar atau menutup aplikasi. Setelah akses dihapus:</p>' +
     '<ul style="margin:6px 0 10px 18px;padding:0"><li>data SIGAP di perangkat ini ikut dihapus,</li><li>kode undangan yang dipakai tidak berlaku lagi,</li><li>untuk masuk lagi perlu <b>kode undangan baru</b> dari petugas KC.</li></ul>' +
     '<div class="info">Hanya ingin mengamankan aplikasi? Tekan <b>Kunci</b>: data & akses tetap, dibuka lagi dengan PIN.</div>' +
+    (antreStatus().length ? '<div class="info kuning" id="haAntre">Ada <b>' + antreStatus().length + ' perubahan status proyek</b> yang belum terkirim. Saat Anda menekan "Ya, hapus akses", aplikasi mencoba mengirimnya dulu; bila gagal (tanpa sinyal), perubahan itu hilang.</div>' : '') + // 2.6.0
     '<div class="aksi"><button class="btn" data-tutup>Batal</button><button class="btn" id="haKunci">🔒 Kunci saja</button><button class="btn utama bahaya" id="haYa">Ya, hapus akses</button></div>', function (bg) {
       $('#haKunci', bg).onclick = function () { bg.remove(); kunciAplikasi(); };
-      $('#haYa', bg).onclick = function () { busy(this, keluarPerangkat(), 'Menghapus…').then(function () { bg.remove(); }).catch(function () { }); };
+      $('#haYa', bg).onclick = function () {
+        var kirim = antreStatus().length ? kirimAntreStatus().catch(function () { }) : Promise.resolve(); // 2.6.0: kirim antrean dulu
+        busy(this, kirim.then(function () { return keluarPerangkat(); }), 'Menghapus…').then(function () { bg.remove(); }).catch(function () { });
+      };
     });
 }
 /** 2.0.3: Kunci = simpan lalu muat ulang → layar PIN. Belum ada PIN → buat PIN dulu. Data & akses tetap. */
@@ -2406,8 +2462,9 @@ async function kunciAplikasi() {
 }
 
 function kartuGerbang(isi) {
-  return '<div class="login"><div class="kartu"><div class="mono besar" aria-hidden="true">' + IKON + '</div><h1>SIGAP Jakon</h1><div class="muted">Sistem Informasi Gerbang Kepatuhan Jasa Konstruksi</div>' + isi +
-    '</div><p class="muted" style="text-align:center;font-size:12px">Aplikasi kreativitas staf KC Pamekasan, bukan aplikasi resmi BPJS Ketenagakerjaan · versi ' + VERSI_APP + '</p></div>';
+  // 2.6.1: latar pintu masuk bermotif kawung (pola umum, bukan ornamen BPJSTK) dalam warna SIGAP
+  return '<div class="login-batik" style="' + (typeof KitBatik !== 'undefined' ? KitBatik.latar('#8A2E08', '#FCD08F') : 'background:#8A2E08') + '"><div class="login"><div class="kartu"><div class="mono besar" aria-hidden="true">' + IKON + '</div><h1>SIGAP Jakon</h1><div class="muted">Sistem Informasi Gerbang Kepatuhan Jasa Konstruksi</div>' + isi +
+    '</div><p class="muted" style="text-align:center;font-size:12px">Aplikasi kreativitas staf KC Pamekasan, bukan aplikasi resmi BPJS Ketenagakerjaan · versi ' + VERSI_APP + '</p></div></div>';
 }
 function layarMasuk(pesan) {
   $('#app').innerHTML = kartuGerbang((pesan ? '<div class="info" style="margin-top:14px">' + esc(pesan) + '</div>' : '') +
@@ -2934,7 +2991,7 @@ function pasangTandai(bg, p, after) {
     var btn = this, f = $('#tBukti', bg).files[0];
     var p1 = call('tandaiPaket', { id: p.ID, status: $('#tSt', bg).value, perkiraan: $('#tPerk', bg).value, ket: $('#tKet', bg).value });
     var p2 = p1.then(function () { if (!f) return; return bacaBerkas(f).then(function (b) { return call('unggahBerkas', { paketId: p.ID, base64: b.base64, mime: b.mime }); }); });
-    busy(btn, p2).then(function () { bg.remove(); toast('Status proyek tersimpan'); return muatUlang(true); }).then(after || function () { }).catch(function () { });
+    busy(btn, p2).then(function () { hapusAntreStatus(p.ID); bg.remove(); toast('Status proyek tersimpan'); return muatUlang(true); }).then(after || function () { }).catch(function () { }); // 2.6.0: pilihan yang masih antre untuk paket ini tidak dikirim lagi
   };
 }
 
@@ -3070,23 +3127,22 @@ var URUT_PROYEK = { 'Nilai terbesar': function (a, b) { return (Number(b.NilaiKo
 /** 2.0.1: Pemkab menandai status langsung dari baris; Ditunda/Dibatalkan tetap lewat jendela (perlu alasan). */
 function pilihStatusBaris(r) {
   var cur = statusPaket(r);
-  var bawah = (r.PerkiraanRealisasi ? '<div class="muted">perkiraan ' + esc(bln(r.PerkiraanRealisasi)) + '</div>' : '') + barisPengubah(r); // 2.6.0: siapa yang terakhir mengubah
+  var bawah = (r.PerkiraanRealisasi ? '<div class="muted">perkiraan ' + esc(bln(r.PerkiraanRealisasi)) + '</div>' : '') +
+    (statusTertunda(r.ID) ? '<div class="st-oleh st-antre" title="Tersimpan di perangkat ini, dikirim otomatis">⏳ belum terkirim</div>' : barisPengubah(r)); // 2.6.0: siapa yang terakhir mengubah · antrean
   if (S.me.hak === 'Lihat') return '<div class="st-sel">' + chipStatus(cur) + bawah + '</div>';
   return '<div class="st-sel">' + kotakStatus(cur, { id: r.ID }) + bawah + '</div>';
 }
-/** 2.5.0: menu status berikon; Ditunda/Dibatalkan tetap lewat jendela (perlu alasan). */
+/** 2.5.0: menu status berikon; Ditunda/Dibatalkan tetap lewat jendela (perlu alasan).
+ *  2.6.0: pilihan lain langsung tampil & masuk antrean perangkat — dikirim ke Sheet di belakang (lihat 57-status.js). */
 function pasangStatusBaris(w, ulang) {
+  S.ulangProyek = ulang;
   $$('[data-stbtn][data-st]', w).forEach(function (btn) {
     var p = S.d.paket.filter(function (x) { return x.ID === btn.dataset.st; })[0];
     pasangKotakStatus(btn, function (v) {
       if (v === 'Ditunda' || v === 'Dibatalkan') return detailPaket(p, v);
-      btn.disabled = true; setTombolStatus(btn, v); btn.classList.add('simpan');
-      call('tandaiPaket', { id: p.ID, status: v }).then(function (h) {
-        p.StatusPemkab = v; p.PerkiraanRealisasi = '';
-        if (h && h.DitandaiOleh) { p.DitandaiOleh = h.DitandaiOleh; p.DitandaiPada = h.DitandaiPada; }
-        simpanCache(S.d);
-        toast('Status "' + p.NamaPaket.slice(0, 40) + '" → ' + v); ulang();
-      }).catch(function () { btn.disabled = false; btn.classList.remove('simpan'); setTombolStatus(btn, statusPaket(p)); });
+      antreTambahStatus(p, v);
+      ulang();
+      var b2 = document.querySelector('#tPp [data-stbtn][data-st="' + p.ID + '"]'); if (b2) b2.focus();
     });
   });
 }
@@ -4300,6 +4356,115 @@ function pasangRiwayatStatus(w, p) {
   });
 }
 
+/* ----------------------------------------------------------------------
+ *  2.6.0 (keputusan Hafidz 8 Des 2026): ANTREAN STATUS — pilihan status di tabel langsung tampil tanpa menunggu,
+ *  disimpan di perangkat (IndexedDB, ikut PIN), lalu dikirim di belakang: ±5 detik setelah pilihan terakhir
+ *  (digabung jadi satu panggilan tandaiBanyak), saat aplikasi dibuka, saat sinyal kembali, dan saat aplikasi ditinggalkan.
+ *  Pilihan beruntun di paket yang sama digabung; kembali ke status semula = batal kirim. Server 2.6.0 → dikirim satu per satu.
+ * ---------------------------------------------------------------------- */
+var ANTRE = { timer: null, kirim: false, coba: 0, galat: '' };
+var JEDA_KIRIM_MS = 5000;
+function antreStatus() { if (!Array.isArray(DB.antreStatus)) DB.antreStatus = []; return DB.antreStatus; }
+function statusTertunda(id) { return antreStatus().filter(function (x) { return x.id === id; })[0] || null; }
+/** Data dari server / simpanan dimuat → pilihan yang belum terkirim tetap tampil. */
+function terapkanAntreStatus(d) {
+  var a = antreStatus(); if (!a.length || !d || !Array.isArray(d.paket)) return;
+  var byId = {}; d.paket.forEach(function (p) { byId[p.ID] = p; });
+  a.forEach(function (x) { var p = byId[x.id]; if (p) { p.StatusPemkab = x.status; p.PerkiraanRealisasi = ''; } });
+}
+function antreTambahStatus(p, v) {
+  var a = antreStatus(), ada = statusTertunda(p.ID), w = new Date().toISOString();
+  if (ada) { ada.status = v; ada.waktu = w; ada.v = (ada.v || 0) + 1; if (v === ada.lama) a.splice(a.indexOf(ada), 1); }
+  else a.push({ op: 'S' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), id: p.ID, status: v, lama: statusPaket(p), waktu: w, v: 0 });
+  p.StatusPemkab = v; p.PerkiraanRealisasi = '';
+  simpanCache(S.d); simpanDb(true);
+  jadwalKirimStatus(JEDA_KIRIM_MS);
+  perbaruiPilAntre();
+}
+function hapusAntreStatus(id) {
+  var a = antreStatus(), x = statusTertunda(id); if (!x) return;
+  a.splice(a.indexOf(x), 1); simpanDb(true); perbaruiPilAntre();
+}
+function jadwalKirimStatus(ms) { clearTimeout(ANTRE.timer); ANTRE.timer = setTimeout(function () { ANTRE.timer = null; kirimAntreStatus(); }, ms); }
+function galatJaringan(e) { return /koneksi|menghubungi|Server menjawab|tidak terbaca|Failed to fetch|NetworkError|Load failed|timeout/i.test(String((e && e.message) || e)); }
+/** Server lama (2.6.0) belum punya tandaiBanyak → kirim satu per satu dengan tandaiPaket. */
+async function kirimStatusSatuSatu(daftar) {
+  var hasil = [];
+  for (var i = 0; i < daftar.length; i++) {
+    var x = daftar[i];
+    try {
+      var h = await call('tandaiPaket', { id: x.id, status: x.status });
+      hasil.push({ op: x.op, id: x.id, ok: true, diterapkan: true, StatusPemkab: x.status, PerkiraanRealisasi: '', DitandaiOleh: (h && h.DitandaiOleh) || '', DitandaiPada: (h && h.DitandaiPada) || '' });
+    } catch (e) { if (galatJaringan(e)) throw e; hasil.push({ op: x.op, id: x.id, ok: false, galat: e.message }); }
+  }
+  return hasil;
+}
+async function kirimAntreStatus() {
+  clearTimeout(ANTRE.timer); ANTRE.timer = null;
+  var a = antreStatus();
+  if (!a.length || ANTRE.kirim || !terdaftar() || S.me && S.me.hak === 'Lihat') return perbaruiPilAntre();
+  if (navigator.onLine === false) { ANTRE.galat = 'offline'; return perbaruiPilAntre(); } // dikirim saat sinyal kembali (peristiwa "online")
+  ANTRE.kirim = true; ANTRE.galat = ''; perbaruiPilAntre();
+  var kirim = a.slice(0, 100).map(function (x) { return { op: x.op, id: x.id, status: x.status, waktu: x.waktu, v: x.v }; });
+  try {
+    var hasil;
+    try { hasil = ((await call('tandaiBanyak', { daftar: kirim.map(function (x) { return { op: x.op, id: x.id, status: x.status, waktu: x.waktu }; }) })) || {}).hasil || []; }
+    catch (e) { if (/Tindakan tidak dikenal/.test(e.message)) hasil = await kirimStatusSatuSatu(kirim); else throw e; }
+    var tolak = [], kalah = 0, byId = {};
+    ((S.d && S.d.paket) || []).forEach(function (p) { byId[p.ID] = p; });
+    hasil.forEach(function (h) {
+      var dikirim = kirim.filter(function (x) { return x.op === h.op; })[0], x = antreStatus().filter(function (y) { return y.op === h.op; })[0];
+      var tetap = x && dikirim && x.v === dikirim.v; // tidak diubah lagi selama dikirim
+      if (tetap) antreStatus().splice(antreStatus().indexOf(x), 1);
+      if (!h.ok) { tolak.push(h.galat || 'ditolak'); return; }
+      if (h.lebihBaru) kalah++;
+      var p = byId[h.id];
+      if (p && !statusTertunda(h.id)) { p.StatusPemkab = h.StatusPemkab; p.PerkiraanRealisasi = h.PerkiraanRealisasi || ''; if (h.DitandaiOleh) { p.DitandaiOleh = h.DitandaiOleh; p.DitandaiPada = h.DitandaiPada; } }
+    });
+    ANTRE.coba = 0;
+    if (S.d) simpanCache(S.d);
+    simpanDb(true);
+    if (tolak.length) toast(tolak.length + ' perubahan status ditolak server: ' + tolak[0], true);
+    else if (kalah) toast(kalah + ' pilihan tidak diterapkan karena sudah ada perubahan yang lebih baru dari orang lain.', true);
+    segarkanBarisStatus(hasil.map(function (h) { return h.id; }), tolak.length || kalah);
+  } catch (e) {
+    if (galatJaringan(e)) { ANTRE.coba++; ANTRE.galat = 'jaringan'; jadwalKirimStatus(Math.min(300000, 15000 * Math.pow(2, ANTRE.coba - 1))); }
+    else if (terdaftar()) { // ditolak seluruhnya (mis. hak berubah): antrean dibuang, data dimuat ulang dari server
+      DB.antreStatus = []; simpanDb(true); toast('Perubahan status tidak bisa dikirim: ' + e.message, true);
+      muatUlang(true).catch(function () { });
+    }
+  } finally {
+    ANTRE.kirim = false;
+    if (antreStatus().length && !ANTRE.timer && !ANTRE.galat) jadwalKirimStatus(JEDA_KIRIM_MS);
+    perbaruiPilAntre();
+  }
+}
+/** Sesudah terkirim: hanya sel status yang digambar ulang (halaman & gulir tetap). Ada yang ditolak → tabel digambar ulang. */
+function segarkanBarisStatus(ids, semua) {
+  if (semua && S.tab === 'proyek' && !document.querySelector('.modal-bg') && !document.getElementById('stMenu') && S.ulangProyek) return S.ulangProyek();
+  ids.forEach(function (id) {
+    var btn = document.querySelector('#tPp [data-stbtn][data-st="' + id + '"]'), p = S.d && S.d.paket.filter(function (x) { return x.ID === id; })[0];
+    if (!btn || !p || document.getElementById('stMenu')) return;
+    var td = btn.closest('td'); td.innerHTML = pilihStatusBaris(p); pasangStatusBaris(td, S.ulangProyek || function () { });
+  });
+}
+/** Pil kecil di pojok kanan bawah: jumlah perubahan belum terkirim + Kirim sekarang. */
+function perbaruiPilAntre() {
+  var n = antreStatus().length, el = document.getElementById('antrePil');
+  if (!n && !ANTRE.kirim) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'antrePil'; el.className = 'antre-pil'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); document.body.appendChild(el); }
+  var teks = ANTRE.kirim ? '<span class="spin gelap"></span> Mengirim ' + n + ' perubahan status…' :
+    ANTRE.galat === 'offline' ? '📴 ' + n + ' perubahan status tersimpan di perangkat · terkirim saat ada sinyal' :
+    ANTRE.galat === 'jaringan' ? '⚠ ' + n + ' perubahan status belum terkirim (tidak tersambung) · dicoba lagi otomatis' :
+    '⏳ ' + n + ' perubahan status belum terkirim';
+  el.className = 'antre-pil' + (ANTRE.galat ? ' galat' : '');
+  el.innerHTML = '<span>' + teks + '</span>' + (ANTRE.kirim ? '' : '<button type="button" class="btn kecil" id="antreKirim">Kirim sekarang</button>');
+  var b = document.getElementById('antreKirim'); if (b) b.onclick = function () { ANTRE.galat = ''; kirimAntreStatus(); };
+}
+window.addEventListener('online', function () { if (antreStatus().length) { ANTRE.galat = ''; jadwalKirimStatus(500); } });
+window.addEventListener('offline', function () { if (antreStatus().length && !ANTRE.kirim) { ANTRE.galat = 'offline'; perbaruiPilAntre(); } });
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && antreStatus().length && navigator.onLine !== false) kirimAntreStatus(); });
+
 /* === 60-proyek.js === */
 /* ============================================================
    SIGAP Jakon 2.3.0 (LENSA Suite Tahap 7, keputusan Hafidz 24 Nov 2026):
@@ -5212,6 +5377,7 @@ function siapkanData(d) {
   d.cv = d.cv || []; d.paket = d.paket || []; d.pengajuan = d.pengajuan || []; d.pengguna = d.pengguna || []; d.akses = d.akses || []; d.impor = d.impor || []; d.lokasi = d.lokasi || [];
   d.info = d.info || {};
   d.proyekJakon = d.proyekJakon || []; d.infoProyek = d.infoProyek || { laporan: [], kategoriPemilik: [], jenisPekerjaan: [] }; // 2.3.0 (Tahap 7)
+  terapkanAntreStatus(d); // 2.6.0: status yang belum terkirim tetap tampil
   S.d = d; S.me = d.me || {};
   return d;
 }
@@ -5228,6 +5394,7 @@ async function mulaiSigap() {
   var segar = DB.awal && Date.now() - (DB.sinkron.terakhirOk || 0) < KUNCI_SINKRON_MS;
   if (segar) { siapkanData(DB.awal); tampilPeran(); tandaSegar(DB.awalT); }
   else $('#app').innerHTML = '<div class="loading">' + (DB.awal ? 'Sudah lebih dari ' + HARI_KUNCI + ' hari tidak tersambung. Menyambungkan ke server…' : 'Memuat data…') + '</div>';
+  if (antreStatus().length) { perbaruiPilAntre(); jadwalKirimStatus(1500); } // 2.6.0: kirim sisa antrean begitu aplikasi dibuka
   try {
     var d = await call('awal');
     siapkanData(d); simpanCache(d);
